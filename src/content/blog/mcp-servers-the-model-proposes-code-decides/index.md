@@ -5,6 +5,7 @@ summary: "I've been building an MCP server that lets an AI assistant plan and pr
 description: "Lessons from building a production MCP server: tool descriptions as UI, one registry for checks, errors an agent can act on, and code that decides."
 tags: ["mcp", "ai", "backend", "typescript"]
 readingTime: 9
+cover: "./assets/cover.webp"
 ---
 
 Everybody and their cat has an MCP server now. Most of them are demos: a `get_weather` tool, a screenshot of Claude calling it, a rocket emoji, done. 🚀
