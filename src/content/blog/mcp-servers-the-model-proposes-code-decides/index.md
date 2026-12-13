@@ -1,7 +1,7 @@
 ---
 title: "MCP Servers — The Model Proposes, Code Decides"
 date: 2026-12-13
-summary: "I've been building an MCP server that lets an AI assistant plan and price real trips on top of a crusty booking API. It began as a hello tool over stdio. Here's what it grew into, and the rules it needed so the model can't make up a price."
+summary: "My MCP server started as a hello tool over stdio. Now an AI assistant plans and prices real trips with it. Here's what any MCP server needs once real money and real people show up, so the model can talk all it likes but never gets the final say."
 description: "Lessons from building a production MCP server: tool descriptions as UI, one registry for checks, errors an agent can act on, and code that decides."
 tags: ["mcp", "ai", "backend", "typescript"]
 readingTime: 11
@@ -18,7 +18,7 @@ Then it had to do real work: help travel agents plan a trip, search hotels and e
 
 If you've never met MCP: the **Model Context Protocol** is a standard way for an AI assistant to discover and call tools on a server. Your server lists its tools, each with a name, a description and an input schema. The assistant reads that list and decides what to call. That's it. Simple protocol, lots of ways to shoot yourself in the foot.
 
-Here's what I learnt, roughly in the order it hurt.
+Here's what I learnt, roughly in the order it hurt. The examples are all travel, but the lessons aren't. Swap hotels for invoices, support tickets or production deploys, and every one of them still holds.
 
 ## 1. stdio is for demos, HTTP is for teams
 
@@ -245,9 +245,9 @@ The less glamorous list. Skip it at your own risk:
 - **Descriptions are UI.** Say what a tool does, when to use it, and what to call first.
 - **One registry, one path.** Input, rules of the moment, handler, output, log, audit. Every call, every time.
 - **Errors are instructions.** A small set of codes, each telling the model what to do next.
-- **Untrusted text is data.** Supplier and user words get quoted, never obeyed.
+- **Untrusted text is data.** Anything you didn't write gets quoted, never obeyed.
 - **Hints for the polite path, checks for the rest.** A prompt lowers the odds. Only code blocks.
-- **The model proposes, code decides.** Especially anything with a price tag on it.
-- **A booking needs proof of a human.** Not a flag the model can set. And a lost answer is never "just retry".
+- **The model proposes, code decides.** Especially anything with money, people or production on the line.
+- **Anything you can't undo needs proof of a human.** Not a flag the model can set. And a lost answer is never "just retry".
 
-That's all, folks. Now go build an MCP server, and don't let it say a single price, or book a single room, without code saying yes first. 😇
+That's all, folks. Now go build an MCP server. Let the model do the talking, and let your code do the deciding. 😇
