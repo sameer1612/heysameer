@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { formatDate, getPosts, signTitle } from '../../lib/posts';
@@ -28,12 +29,30 @@ const hasContents = sections.length > 1;
       hasContents && 'lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start',
     ]}
   >
-    <header class:list={['sheet min-w-0 p-5 sm:p-8 md:p-10', hasContents && 'lg:col-span-2']}>
-      <a href="/blog" class="link inline-block font-medium">All posts</a>
-      <h1 class="page-title mt-4 wrap-break-word">{signTitle(title)}</h1>
-      <p class="text-gamma mt-4">
-        <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>, {readingTime} min read
-      </p>
+    <header
+      class:list={[
+        'sheet grid min-w-0 items-center gap-x-10 gap-y-6 p-5 sm:p-8 md:p-10',
+        cover && 'lg:grid-cols-[minmax(0,1fr)_26rem]',
+        hasContents && 'lg:col-span-2',
+      ]}
+    >
+      <div class="min-w-0">
+        <a href="/blog" class="link inline-block font-medium">All posts</a>
+        <h1 class="page-title mt-4 wrap-break-word">{signTitle(title)}</h1>
+        <p class="text-gamma mt-4">
+          <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>, {readingTime} min read
+        </p>
+      </div>
+      {cover && (
+        <Image
+          src={cover}
+          alt=""
+          widths={[480, 832, 1200]}
+          sizes="(min-width: 64rem) 26rem, 100vw"
+          loading="eager"
+          class="aspect-video w-full rounded-lg object-cover outline -outline-offset-1 outline-black/8"
+        />
+      )}
     </header>
 
     {hasContents && (

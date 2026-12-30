@@ -10,8 +10,6 @@ cover: "./assets/cover.webp"
 originalUrl: "https://dev.to/sameer1612/how-do-motivation-and-procrastination-work-30jl"
 ---
 
-![How do motivation and procrastination work?](./assets/image-01.webp)
-
 > Build an algorithm to hack the brain and keep it on track.
 
 ## Hypothetical problem time
