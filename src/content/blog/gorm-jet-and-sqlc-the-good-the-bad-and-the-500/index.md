@@ -1,5 +1,5 @@
 ---
-title: "GORM, Jet and sqlc — The Good, the Bad and the 500"
+title: "GORM, Jet and sqlc: The Good, the Bad and the 500"
 date: 2026-11-13
 summary: "I built a tiny food-photo API in Go with sqlc. Then I rewrote its data layer with go-jet. Then again with GORM. Same five endpoints, three very different opinions on where SQL should live, and one sneaky bug I’m not proud of."
 description: "Building the same Go CRUD API with sqlc, go-jet and GORM: where the SQL lives, how nulls and not-found errors behave, and which one I kept."
@@ -194,11 +194,11 @@ My honest take after writing the same five endpoints three times:
 ## FAQs
 
 1. So, which one is the best?\
-   — The one your team will actually read. Next question.
+   The one your team will actually read. Next question.
 2. Is GORM slow?\
-   — For a pizza photo app? No. For a busy table doing read-then-write everywhere? Measure it before you blame it.
+   For a pizza photo app? No. For a busy table doing read-then-write everywhere? Measure it before you blame it.
 3. Why not just use `database/sql` directly?\
-   — You can. Then you’ll slowly write your own tiny sqlc by hand, one `Scan` at a time.
+   You can. Then you’ll slowly write your own tiny sqlc by hand, one `Scan` at a time.
 
 ## So, what did I learn?
 

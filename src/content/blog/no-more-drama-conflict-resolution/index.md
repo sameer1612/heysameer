@@ -22,8 +22,8 @@ Oh! you are confused? Works well for me. After ages, I am writing a non-tech art
 
 Okay, let’s clear up this one first. First, a quick definition to set baseline context and ensure we all are on the same page. Don’t disagree at this point, otherwise, I’ll find you and have a word, the old-fashioned way.
 
-- **Earth** — A planet on which we live. It looks blue, blue is beautiful.
-- **World** — A consolidated model of everything someone “knows about”, covering the earth and beyond.
+- **Earth**: A planet on which we live. It looks blue, blue is beautiful.
+- **World**: A consolidated model of everything someone “knows about”, covering the earth and beyond.
 
 Now that term, world-view makes sense. The key takeaway is that “The Matrix” is real and everything is a mere interpretation of someone trapped in it.
 
@@ -31,7 +31,7 @@ Now that term, world-view makes sense. The key takeaway is that “The Matrix”
 
 Bold Take! I get it, let’s break it into digestible chunks.
 
-## Conflict — The Origins
+## Conflict: The Origins
 
 ![Batman slapping Robin meme](./assets/image-02.webp)
 
@@ -47,7 +47,7 @@ The answer seems straightforward to me. It is a well-architected negative feedba
 
 Well now that we have established that we are not fighting but our opinions are, let’s look at how to fix it. Without a solution, this whole discussion will be a sham.
 
-## Perception — The problem
+## Perception: The problem
 
 ![SpongeBob meme: “Nope, I don’t think so”](./assets/image-04.webp)
 
@@ -57,7 +57,7 @@ The way every person lives in this world is totally unique and hence the viewpoi
 
 Example: Two people fighting over which is better SUV or Sedan. X says SUVs are best because it is for all terrains. Y says Sedans are best because they look the best. One common issue that will follow after the sane argument above is defensive-offensive justifications. This point beyond perceptions overtakes facts and people start influencing and imposing their opinions so that the competition starts thinking in their favor, eventually folding towards his/her point of view.
 
-## Perspective — The solution
+## Perspective: The solution
 
 ![“It’s big brain time” meme](./assets/image-05.webp)
 

@@ -26,7 +26,7 @@ No more missing the call, because it keeps running a countdown timer in your top
 _Countdown to the next meeting in the top bar._
 
 ![Meeter app](./assets/image-02.webp)
-_Meeter — [trymeeter.com](https://www.trymeeter.com/)_
+_Meeter: [trymeeter.com](https://www.trymeeter.com/)_
 
 ---
 
@@ -39,7 +39,7 @@ Working from home on a limited internet connection is a big challenge and I had 
 Even if you are on the better side, at least it can help you decide when call quality goes down, then whom to blame. 🎃
 
 ![Bandwidth+ app](./assets/image-03.webp)
-_Bandwidth+ — [apps.apple.com/us/app/bandwidth/id490461369](https://apps.apple.com/us/app/bandwidth/id490461369)_
+_Bandwidth+: [apps.apple.com/us/app/bandwidth/id490461369](https://apps.apple.com/us/app/bandwidth/id490461369)_
 
 ---
 
@@ -52,7 +52,7 @@ As an engineer, I can not live without a terminal, or rather say most of the tim
 These commands are context-aware and for most parts cover all daily use cases. To some extent, it serves as live documentation in the terminal.
 
 ![Fig autocomplete in the terminal](./assets/image-04.webp)
-_Fig — [fig.io](https://fig.io/)_
+_Fig: [fig.io](https://fig.io/)_
 
 ---
 
@@ -65,7 +65,7 @@ Now and then, there comes a need to make a quick header for my blog or trim 2px 
 For the long period that I used this free product, I never felt the need to get photoshop installed. It will cater to all typical use cases of photoshop in a familiar layout without costing a penny. I encourage donating if you can to the good cause of bringing such a good photoshop alternative online.
 
 ![Photopea online photo editor](./assets/image-05.webp)
-_Photopea — [photopea.com](https://www.photopea.com/)_
+_Photopea: [photopea.com](https://www.photopea.com/)_
 
 ---
 
@@ -78,4 +78,4 @@ _Photopea — [photopea.com](https://www.photopea.com/)_
 Macbook M1 Pro brought a good camera system but in turn gave me the biggest OCD ever, THE NOTCH. It started getting quite distracting and then I found this application that smartly hides your notch and gives realistic-looking rounded corners as well.
 
 ![MacBook screen with a black menu bar hiding the notch](./assets/image-06.webp)
-_TopNotch — [topnotch.app](https://topnotch.app/)_
+_TopNotch: [topnotch.app](https://topnotch.app/)_

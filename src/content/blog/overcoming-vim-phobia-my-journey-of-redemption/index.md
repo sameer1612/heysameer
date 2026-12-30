@@ -16,7 +16,7 @@ Hee-haw… Here we go. I have been coding for almost a decade now. And, for anyo
 
 ---
 
-## Sometime Around 2010 — Notepad Grade
+## Sometime Around 2010: Notepad Grade
 
 ![A toddler in a waistcoat sitting next to a laptop, looking puzzled](./assets/image-01.webp)
 
@@ -30,7 +30,7 @@ The focus was on learning programming, not DX (Development Experience). The only
 
 ---
 
-## Two Years Later — Eclipse
+## Two Years Later: Eclipse
 
 I could decently code in a couple of languages now. One of the books I was reading recommended the next shiny thing, Eclipse. Eclipse had hit quite the right spot. For the first time, the toolchain was becoming addictive. The joy of coding, building, and running those Java Swing apps without diving into the build and execution system was simply… muahhh.
 
@@ -43,7 +43,7 @@ Internet was not big, so I often would go through offline docs and figure my way
 
 ---
 
-## 2014 — Meeting Linux and VI
+## 2014: Meeting Linux and VI
 
 ![Meme: buff Doge "Linux: I also run on a piece of bread from last week" next to a small Cheems "Windows 11: Your CPU is not of the latest generation"](./assets/image-02.webp)
 
@@ -60,7 +60,7 @@ Sadly, it was a part of the college curriculum, and I had to write in it. The go
 
 ---
 
-## 2017 — Sublime Art of Coding
+## 2017: Sublime Art of Coding
 
 ![Meme: "Me: Hits Ctrl+S twice. Sublime Text:" over Bernie Sanders saying "I am once again asking for your financial support"](./assets/image-03.webp)
 
@@ -77,7 +77,7 @@ At that point, my Sublime started to look like a different application to regula
 
 ---
 
-## 2019 — The Rise of VS Code
+## 2019: The Rise of VS Code
 
 ![Meme: "When people ask me to recommend a text editor" with a sword drawn to show "VI", then fully drawn to show "Visual Studio Code"](./assets/image-04.webp)
 
@@ -99,7 +99,7 @@ I felt the difference between strict and dynamically typed language firsthand. I
 
 ---
 
-## 2021 — Oops, I Have a Bit of a Perfection Problem
+## 2021: Oops, I Have a Bit of a Perfection Problem
 
 ![Movie still of a man in a black turtleneck saying "Perfection."](./assets/image-05.webp)
 
@@ -125,7 +125,7 @@ Gosh! I hate myself. Can’t even use another person’s computer running a pure
 
 ---
 
-## 2022 — Adopting Vim Motions
+## 2022: Adopting Vim Motions
 
 For the first month, I used nothing more than hjkl.
 
@@ -144,7 +144,7 @@ On the safe side, I’d automatically turn it off in all my office project folde
 
 ---
 
-## 2023 — The Final Migration
+## 2023: The Final Migration
 
 ![Meme: Goku saying "So this is the power of Ultra Instinct?" when muscle memory finally works the vim way](./assets/image-07.webp)
 
@@ -204,13 +204,13 @@ Unfortunately, I can’t go through every screen and utility, but if you like th
 ## FAQs
 
 1. Will using Vim make me a better developer?\
-   — Yes, I take the guarantee.
+   Yes, I take the guarantee.
 2. How hard is the transition?\
-   — It’s pretty easy. Just a few hundred keybindings, lol. (I have a super secret ninja way to learn them all in 30 minutes)
+   It’s pretty easy. Just a few hundred keybindings, lol. (I have a super secret ninja way to learn them all in 30 minutes)
 3. Why does it even matter? It’s just an editor. My work goes with what I write in it.\
-   — You want to be an engineer or a writer. Figure out fast! Good that you chose engineer. Now think again: how many fundamentals of engineering do you get exposed to that your day job abstracts from you. You don’t want to be an engineer with a weak core, do you?
+   You want to be an engineer or a writer. Figure out fast! Good that you chose engineer. Now think again: how many fundamentals of engineering do you get exposed to that your day job abstracts from you. You don’t want to be an engineer with a weak core, do you?
 4. It seems too hard to get started. Will I grab it?\
-   — Took two years, multiple quits, and it only worked when I started from scratch and incrementally added functionality. It’s your child now. You won’t say anything bad about it. Remember that you don’t choose your interests; you raise interest in things you put effort into.
+   Took two years, multiple quits, and it only worked when I started from scratch and incrementally added functionality. It’s your child now. You won’t say anything bad about it. Remember that you don’t choose your interests; you raise interest in things you put effort into.
 
 ---
 

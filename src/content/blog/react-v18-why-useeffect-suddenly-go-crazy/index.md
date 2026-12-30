@@ -45,7 +45,7 @@ Enough mathematics for the day, let’s look into the fix. “The fix” is esse
 
 ## Conclusion
 
-The react team decided to bring strict mode to these hooks for establishing best programming practices during the development phase. As in the case of our useEffect, this double mount saves us from many unseen issues that can come into the production later as we saw in our subscription example. Also, take note that React doesn't do this **mount — unmount — mount** cycle in an actual production build, it’s a dev mode feature provided by using the [**StrictMode**](https://reactjs.org/docs/strict-mode.html) tag in the index.tsx for the sole purpose of imposing best practices.
+The react team decided to bring strict mode to these hooks for establishing best programming practices during the development phase. As in the case of our useEffect, this double mount saves us from many unseen issues that can come into the production later as we saw in our subscription example. Also, take note that React doesn't do this **mount, unmount, mount** cycle in an actual production build, it’s a dev mode feature provided by using the [**StrictMode**](https://reactjs.org/docs/strict-mode.html) tag in the index.tsx for the sole purpose of imposing best practices.
 
 ![StrictMode in react.](./assets/image-06.webp)
 _[StrictMode in react.](https://reactjs.org/docs/strict-mode.html)_

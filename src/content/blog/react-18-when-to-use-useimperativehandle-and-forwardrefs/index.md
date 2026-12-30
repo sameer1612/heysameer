@@ -12,7 +12,7 @@ originalUrl: "https://betterprogramming.pub/when-to-use-useimperativehandle-and-
 
 > Sometimes, you have to take out the big guns
 
-This article is a continuation of [React v18: useRef — What, When and Why?](/blog/react-v18-useref-what-when-and-why) where we saw what refs are and how they operate. With the knowledge gained from the previous article, let’s dive into a little more complex understanding, which can come in handy in real-world projects with a lot of component nesting and a bit of real DOM-based needs.
+This article is a continuation of [React v18 useRef: What, When and Why?](/blog/react-v18-useref-what-when-and-why) where we saw what refs are and how they operate. With the knowledge gained from the previous article, let’s dive into a little more complex understanding, which can come in handy in real-world projects with a lot of component nesting and a bit of real DOM-based needs.
 
 ## Forward Ref
 

@@ -98,7 +98,12 @@
 
   /* Article content (blog posts). */
   .prose {
-    @apply text-lg leading-[1.65] lg:text-xl lg:leading-[1.65];
+    @apply text-lg leading-[1.65] wrap-break-word lg:text-xl lg:leading-[1.65];
+  }
+
+  /* Without a contents list beside it the card is very wide, so text stops at a readable length. */
+  .prose-wide > :is(p, ul, ol, blockquote):not(:has(img)) {
+    @apply max-w-[52rem];
   }
 
   .prose > * + * {
@@ -227,13 +232,27 @@
     color: var(--shiki-light);
   }
 
-  /* Comments in italic. The GitHub themes only mark them by colour. */
+  /* GitHub Light's orange and red, darkened to read well on our code background. */
+  .prose .astro-code span[style*='--shiki-light:#E36209'] {
+    color: #b04a00;
+  }
+
+  .prose .astro-code span[style*='--shiki-light:#D73A49'] {
+    color: #c72e3e;
+  }
+
+  /* Comments in italic, and a bit stronger than GitHub's grey. */
   .prose .astro-code span[style*='--shiki-light:#6A737D'] {
+    color: #5f6871;
     font-style: italic;
   }
 
   [data-theme='dark'] .prose .astro-code,
   [data-theme='dark'] .prose .astro-code span {
     color: var(--shiki-dark);
+  }
+
+  [data-theme='dark'] .prose .astro-code span[style*='--shiki-dark:#6A737D'] {
+    color: #8b949e;
   }
 }

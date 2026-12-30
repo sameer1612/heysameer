@@ -110,7 +110,7 @@ We rolled back those mjs extensions to regular js files and added this bare-bone
 }
 ```
 
-This `lib` folder is now ready for shipping. You can push it to GitHub or npm. Each platform has a very easy quick start guide to publish there; nothing too technical involved. Your users get exactly what you have written in the `lib` folder — no surprises packaged. This works well depending on the complexity of your library and how much less it depends on other libraries.
+This `lib` folder is now ready for shipping. You can push it to GitHub or npm. Each platform has a very easy quick start guide to publish there; nothing too technical involved. Your users get exactly what you have written in the `lib` folder, no surprises packaged. This works well depending on the complexity of your library and how much less it depends on other libraries.
 
 ## Stepping Up With Distribution Strategies
 
@@ -288,7 +288,7 @@ export default defineConfig({
 });
 ```
 
-Upon running the `build` command again, we see that now the `dist` folder only contains the library we want to ship — thankfully, in two flavors by default. `ninja.es.js` works better as an npm package but `ninja.umd.js` will be better as a script tag. Note that we can configure it to churn out other formats, too.
+Upon running the `build` command again, we see that now the `dist` folder only contains the library we want to ship, thankfully in two flavors by default. `ninja.es.js` works better as an npm package but `ninja.umd.js` will be better as a script tag. Note that we can configure it to churn out other formats, too.
 
 ![Terminal showing yarn build producing dist/ninja.es.js and dist/ninja.umd.js](./assets/image-06.webp)
 _yarn build_

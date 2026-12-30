@@ -1,5 +1,5 @@
 ---
-title: "MCP Servers — The Model Proposes, Code Decides"
+title: "MCP Servers: The Model Proposes, Code Decides"
 date: 2026-12-13
 summary: "My MCP server started as a hello tool over stdio. Now an AI assistant plans and prices real trips with it. Here's what any MCP server needs once real money and real people show up, so the model can talk all it likes but never gets the final say."
 description: "Lessons from building a production MCP server: tool descriptions as UI, one registry for checks, errors an agent can act on, and code that decides."
@@ -235,11 +235,11 @@ The less glamorous list. Skip it at your own risk:
 ## FAQs
 
 1. Do I need all this for my side project?\
-   — Nope. A `hello` tool over stdio is a perfectly fine start. Mine was. Add the rest when real money or real people show up.
+   Nope. A `hello` tool over stdio is a perfectly fine start. Mine was. Add the rest when real money or real people show up.
 2. Why not just give the model the raw booking API?\
-   — Because then the model is your validation layer. Good luck explaining that to the customer who got charged twice.
+   Because then the model is your validation layer. Good luck explaining that to the customer who got charged twice.
 3. Isn't "the server decides the conversation" a bit controlling?\
-   — Yes. That's the point. The model is the friendly receptionist, not the manager.
+   Yes. That's the point. The model is the friendly receptionist, not the manager.
 
 ## So, what did I learn?
 

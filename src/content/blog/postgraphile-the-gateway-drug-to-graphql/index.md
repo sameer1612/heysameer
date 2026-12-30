@@ -1,5 +1,5 @@
 ---
-title: "PostGraphile — The Gateway Drug To GraphQL"
+title: "PostGraphile: The Gateway Drug To GraphQL"
 date: 2023-11-03
 summary: "Postgraphile is the quickest way to scaffold a fully functional GraphQL CRUD API for your application without touching a line of code, (well that’s a lie but let it pass for dramatic effect). This article will expose you to the basics of what GraphQL is and how can we create an api quickly with postgraphile."
 description: "What GraphQL is and isn’t, and how PostGraphile turns a PostgreSQL database into a working GraphQL CRUD API with almost no code."
@@ -24,7 +24,7 @@ GraphQL is a query language(QL) just like the good old SQL. I won’t go into an
 Now that the QL part is sorted, let’s give meaning to the graph word. It may chime with the feel of ERDs used in RDBMS. Okay my bad, forgot my promise of being practical. Let’s visualize the medium or any blog as a graph in the simplest possible manner.
 
 ![Sketch of users, articles and comments connected by arrows as a graph](./assets/image-02.webp)
-_User 1 wrote 2 articles — Article 2 has 2 comments — User 2 wrote Comment 1 — User 2 also wrote Article 3_
+_User 1 wrote 2 articles, Article 2 has 2 comments, User 2 wrote Comment 1, User 2 also wrote Article 3_
 
 Now things appear much more visually understandable. We can see the connection that each record bears with another, without abstractly thinking in terms of tables. At this point, everything starts looking like one big graph of records.
 
@@ -149,9 +149,9 @@ It is a GraphQL implementation using Postgres as its database, the best database
 
 It can be used in three ways:
 
-- Schema only — It generates the GraphQL schema by using Postgres table reflections and leaves implementation to users.
-- CLI mode — It can be run using the PostGraphile CLI tool with options and a list of extensions passed inline.
-- Library mode — The most versatile approach where it can be mounted as a route to existing NodeJS applications. Custom functions can be written to extend the schema obtained from the database.
+- Schema only: It generates the GraphQL schema by using Postgres table reflections and leaves implementation to users.
+- CLI mode: It can be run using the PostGraphile CLI tool with options and a list of extensions passed inline.
+- Library mode: The most versatile approach where it can be mounted as a route to existing NodeJS applications. Custom functions can be written to extend the schema obtained from the database.
 
 For a complete overview, we will look into library mode. In its essence, PostGraphile is a middleware that sits between the Postgres database and your web API, which automatically scans and facilitates GraphQL queries and mutations. In short, it automagically creates `typedefs` and `resolvers`.
 
