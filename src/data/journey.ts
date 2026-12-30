@@ -21,7 +21,7 @@ export const journeyList: Journey[] = [
     roles: [
       {
         position: 'Senior Technical Consultant',
-        description: `Led frontend and full-stack modernization across aviation, analytics, healthcare, and enterprise SaaS platforms, using Angular, React, Rails, Django, NestJS, Spring Boot, and cloud-native tooling.
+        description: `Led full-stack modernization across aviation, analytics, healthcare, and enterprise SaaS platforms, using Angular, React, Rails, Django, NestJS, Spring Boot, and cloud-native tooling.
         Specialized in platform migrations, microservices adoption, performance optimization, reusable component systems, and CI/CD. In healthcare, built SSR-enabled React inside Rails monoliths, FHIR integrations, secure data ingestion pipelines, and document processing automation.`,
       },
     ],
