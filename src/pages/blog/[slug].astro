@@ -87,11 +87,32 @@ const hasContents = sections.length > 1;
         <Content />
       </div>
 
-      <a href={`/blog/${next.id}`} class="sheet row-link mt-4 block p-5 sm:p-8 md:mt-6 md:px-10">
-        <span class="text-gamma block text-base">Read next</span>
-        <span class="row-title mt-1 block text-xl leading-snug font-semibold">
-          {signTitle(next.data.title)}
+      <a
+        href={`/blog/${next.id}`}
+        class:list={[
+          'sheet row-link mt-4 grid items-center gap-x-8 gap-y-5 p-5 sm:p-8 md:mt-6 md:px-10',
+          next.data.cover && 'sm:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]',
+        ]}
+      >
+        <span class="min-w-0">
+          <span class="text-gamma block text-base">Read next</span>
+          <span class="row-title mt-1 block text-xl leading-snug font-semibold text-balance">
+            {signTitle(next.data.title)}
+          </span>
+          <span class="mt-2 line-clamp-2 text-base leading-relaxed">{next.data.summary}</span>
+          <span class="text-gamma mt-3 block text-base">
+            <time datetime={next.data.date.toISOString()}>{formatDate(next.data.date)}</time>, {next.data.readingTime} min read
+          </span>
         </span>
+        {next.data.cover && (
+          <Image
+            src={next.data.cover}
+            alt=""
+            widths={[480, 832]}
+            sizes="(min-width: 40rem) 18rem, 100vw"
+            class="aspect-video w-full rounded-lg object-cover outline -outline-offset-1 outline-black/8"
+          />
+        )}
       </a>
     </div>
   </article>
