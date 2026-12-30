@@ -1,13 +1,47 @@
 @import 'tailwindcss';
 @import './theme.css';
 
-@import '@fontsource-variable/source-serif-4/opsz.css';
-@import '@fontsource-variable/source-serif-4/opsz-italic.css';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/anek-latin';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+/*
+ * Anek Devanagari ExtraBold (SIL Open Font License), cut down to the letters of the name on the
+ * home page sign. A different spelling may need letters this file doesn't have.
+ */
+@font-face {
+  font-family: 'Sameer Devanagari';
+  font-weight: 800;
+  font-display: swap;
+  src: url('../assets/fonts/name-devanagari.woff2') format('woff2');
+}
+
+/* Pages fade into each other. Browser-native, so no router or script; without support they just load. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+}
+
+/*
+ * Links turn route blue by day and sign yellow by night on hover: text-accent-hover for links already in the accent colour, text-hover for
+ * plain ones. A whole-row link (.row-link) recolours just its title.
+ */
+@utility row-title {
+  @media (hover: hover) {
+    .row-link:hover & {
+      color: var(--hover);
+    }
+  }
+}
 
 @layer base {
   html {
-    @apply bg-alpha text-delta font-serif antialiased;
+    @apply bg-alpha text-delta font-sans leading-normal antialiased;
     color-scheme: dark;
   }
 
@@ -15,46 +49,78 @@
     color-scheme: light;
   }
 
+  body {
+    @apply text-delta text-[1.1875rem];
+  }
+
   ::selection {
-    @apply bg-accent/30;
+    @apply bg-sign text-coal;
   }
 
   :focus-visible {
-    @apply outline-accent-hover rounded-sm outline-2 outline-offset-2;
+    @apply outline-accent outline-3 outline-offset-3;
   }
 }
 
 @layer components {
-  /* Long-form text: serif, comfortable measure and rhythm. */
+  .wrap {
+    @apply mx-auto w-full max-w-[77.5rem] px-5 md:px-8 lg:px-12;
+  }
+
+  .page-title {
+    @apply text-[clamp(2.75rem,7vw,6.25rem)] leading-none font-extrabold;
+  }
+
+  .section-title {
+    @apply text-[clamp(2.125rem,4vw,3.5rem)] leading-[1.05] font-bold;
+  }
+
+  /* Dark panels: the departures board, code blocks. Outlined at night, when the page is dark too. */
+  .panel {
+    @apply bg-coal text-chalk ring-panel-edge rounded-md ring-1;
+    /* Titles on the boards are yellow already, so they go paler. */
+    --hover: var(--color-sign-pale);
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center rounded px-6 font-bold;
+  }
+
+  .link {
+    @apply text-accent hover:text-accent-hover underline decoration-1 underline-offset-[0.15em];
+  }
+
+  /* Article content (blog posts). */
   .prose {
-    @apply max-w-[65ch] text-[1.125rem] leading-[1.75] md:text-[1.1875rem];
+    @apply text-lg leading-[1.6] md:text-xl md:leading-[1.6];
   }
 
   .prose > * + * {
     @apply mt-5;
   }
 
-  /* Article content (blog posts). Utilities on individual elements still win over these. */
-  .prose h2 {
-    @apply mt-14 text-[1.625rem] leading-snug font-semibold tracking-tight;
+  .prose :is(h1, h2) {
+    @apply mt-14 scroll-mt-6 text-[1.75rem] leading-[1.15] font-bold md:text-[2.125rem];
   }
 
   .prose h3 {
-    @apply mt-10 text-[1.3125rem] leading-snug font-semibold;
+    @apply mt-10 scroll-mt-6 text-2xl leading-tight font-bold;
   }
 
-  .prose h4,
-  .prose h5,
-  .prose h6 {
-    @apply mt-8 font-semibold;
+  .prose :is(h4, h5, h6) {
+    @apply mt-8 font-bold;
   }
 
-  .prose :is(h2, h3, h4, h5, h6) + * {
-    @apply mt-3;
+  .prose :is(h1, h2, h3, h4, h5, h6) + * {
+    @apply mt-4;
+  }
+
+  .prose > :first-child {
+    @apply mt-0;
   }
 
   .prose strong {
-    @apply font-semibold;
+    @apply font-bold;
   }
 
   .prose :is(ul, ol) {
@@ -71,7 +137,7 @@
 
   .prose li + li,
   .prose li > :is(ul, ol) {
-    @apply mt-2;
+    @apply mt-2.5;
   }
 
   .prose li::marker {
@@ -79,7 +145,11 @@
   }
 
   .prose blockquote {
-    @apply border-accent/60 text-delta/90 border-l-2 pl-5 italic;
+    @apply bg-beta rounded-md px-6 py-5;
+  }
+
+  .prose blockquote > * + * {
+    @apply mt-4;
   }
 
   .prose img {
@@ -88,65 +158,60 @@
 
   /* Image caption: an italic line written directly under an image (`![..](..)` then `_caption_`). */
   .prose img + em {
-    @apply text-gamma mt-2 block text-center font-sans text-sm not-italic;
+    @apply text-gamma mt-2 block text-center text-base not-italic;
   }
 
   .prose a {
+    @apply text-accent hover:text-accent-hover underline decoration-1 underline-offset-[0.15em];
     overflow-wrap: anywhere;
   }
 
   .prose hr {
-    @apply border-gamma/25 my-12;
+    @apply border-rule my-12;
   }
 
   .prose table {
-    @apply w-full border-collapse font-sans text-sm;
+    @apply w-full border-collapse text-base;
   }
 
   .prose :is(th, td) {
-    @apply border-gamma/25 border-b px-2 py-2 text-left;
+    @apply border-rule border-b px-2 py-2 text-left;
   }
 
   .prose :not(pre) > code {
-    @apply bg-beta rounded px-1.5 py-0.5 font-mono text-[0.85em];
+    @apply bg-beta rounded-sm px-1.5 py-0.5 font-mono text-[0.84em];
+    overflow-wrap: anywhere;
   }
 
-  .prose pre {
-    @apply ring-gamma/15 overflow-x-auto rounded-lg p-4 font-mono text-[0.875rem] leading-relaxed ring-1;
+  .prose blockquote code:not(pre code) {
+    @apply bg-alpha;
   }
 
   .prose .code-block {
-    @apply relative;
+    @apply relative my-7;
+  }
+
+  .prose pre {
+    @apply ring-panel-edge overflow-x-auto rounded-md px-6 py-5 font-mono text-[0.9375rem] leading-relaxed ring-1;
   }
 
   .code-copy {
-    @apply bg-alpha/80 text-gamma hover:text-delta ring-gamma/20 absolute top-2 right-2 cursor-pointer rounded px-2 py-1 font-sans text-xs opacity-0 ring-1 transition-opacity group-hover:opacity-100 focus-visible:opacity-100;
+    @apply bg-flap text-chalk hover:text-sign absolute top-2 right-2 cursor-pointer rounded-sm px-2.5 py-1 text-base opacity-0 focus-visible:opacity-100;
   }
 
   .code-block:hover .code-copy {
     @apply opacity-100;
   }
 
-  /* Shiki writes both Gruvbox palettes as CSS variables; pick one per site theme. */
-  html[data-theme='light'] .astro-code,
-  html[data-theme='light'] .astro-code span {
-    color: var(--shiki-light);
-    background-color: var(--shiki-light-bg);
+  /* No hover on touch screens, so the button is always there. */
+  @media (hover: none) {
+    .code-copy {
+      @apply opacity-100;
+    }
   }
 
-  html[data-theme='dark'] .astro-code,
-  html[data-theme='dark'] .astro-code span {
-    color: var(--shiki-dark);
-    background-color: var(--shiki-dark-bg);
-  }
-
-  .prose a,
-  .link {
-    @apply decoration-accent/50 hover:decoration-accent-hover underline decoration-1 underline-offset-4 transition-colors;
-  }
-
-  /* Small sans-serif label above each section. */
-  .eyebrow {
-    @apply text-gamma font-sans text-xs font-semibold tracking-[0.12em] uppercase;
+  /* Shiki sets the Gruvbox background inline; code sits on the same black as the station boards. */
+  .prose .astro-code {
+    background-color: var(--color-coal) !important;
   }
 }

@@ -1,56 +1,92 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { lineColor, lines } from '../lib/lines';
+import { formatDate, getPosts, signTitle } from '../lib/posts';
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const byYear = Map.groupBy(posts, post => post.data.date.getUTCFullYear());
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const posts = await getPosts();
+const columns = 'md:grid-cols-[7.5rem_minmax(0,1fr)_8.125rem_4.375rem] md:gap-6';
 ---
 
 <Layout
   title="Blog"
   description="Articles by Sameer Kumar on software architecture, React, Ruby on Rails, JavaScript, developer tools and the craft of engineering."
 >
-  <h1 class="text-4xl font-semibold tracking-tight md:text-5xl">Blog</h1>
-  <p class="prose text-gamma mt-6">
+  <h1 class="page-title">Timetable</h1>
+  <p class="mt-5 max-w-[32em] text-[1.375rem]">
     Notes on software architecture, programming, developer tools and the craft of engineering.
   </p>
 
-  {[...byYear].map(([year, yearPosts]) => (
-    <section aria-labelledby={`year-${year}`} class="mt-16">
-      <h2 id={`year-${year}`} class="eyebrow">
-        {year}
-      </h2>
-      <ul class="mt-6 space-y-12">
-        {yearPosts.map(({ id, data }) => (
-          <li>
-            <a href={`/blog/${id}`} class="group flex flex-col gap-4 sm:w-fit sm:flex-row sm:items-start sm:gap-6">
-              <div class="max-w-[75ch] min-w-0">
-                <h3 class="decoration-accent/50 group-hover:decoration-accent-hover text-xl leading-snug font-semibold underline-offset-4 group-hover:underline">
-                  {data.title}
-                </h3>
-                <p class="text-gamma mt-1.5 leading-relaxed">{data.summary}</p>
-                <p class="text-gamma mt-2 font-sans text-[0.8125rem]">
-                  <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
-                  <span aria-hidden="true"> · </span>
-                  {data.readingTime} min read
-                </p>
-              </div>
-              {data.cover && (
-                <Image
-                  src={data.cover}
-                  alt={data.title}
-                  widths={[352, 704]}
-                  sizes="(min-width: 640px) 176px, 100vw"
-                  class="bg-beta ring-gamma/20 order-first aspect-[100/42] w-full shrink-0 rounded-md object-cover opacity-90 ring-1 transition-[opacity,filter] group-hover:opacity-100 group-hover:brightness-100 in-data-[theme=dark]:brightness-[.8] sm:mt-1 sm:w-44"
-                />
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+  <!-- Revealed by the script below: the filter needs JavaScript, the list doesn't. -->
+  <div id="line-filter" role="group" aria-label="Filter by topic" class="invisible mt-9 mb-7 flex flex-wrap gap-2.5">
+    {[undefined, ...lines].map(line => (
+      <button
+        type="button"
+        data-line={line ?? ''}
+        aria-pressed={line ? 'false' : 'true'}
+        class="border-delta aria-pressed:bg-sign aria-pressed:text-coal flex min-h-11.5 cursor-pointer items-center gap-2 rounded border-2 px-4.5 font-semibold"
+      >
+        {line && <span aria-hidden="true" class:list={['size-3.5 rounded-full', lineColor[line]]} />}
+        {line ?? 'All topics'}
+      </button>
+    ))}
+  </div>
+
+  <div aria-hidden="true" class:list={['text-gamma hidden py-2.5 text-[1.0625rem] md:grid', columns]}>
+    <span>Date</span>
+    <span>Title</span>
+    <span>Topic</span>
+    <span>Read</span>
+  </div>
+  <ul id="timetable" class="border-delta border-b-2">
+    {posts.map(({ id, data }, i) => {
+      const year = data.date.getUTCFullYear();
+      const newYear = year !== posts[i - 1]?.data.date.getUTCFullYear();
+      return (
+        <li
+          data-line={data.line}
+          data-year={year}
+          data-new-year={newYear || undefined}
+          class="border-rule data-new-year:border-delta border-t data-new-year:border-t-2"
+        >
+          <a
+            href={`/blog/${id}`}
+            class:list={['row-link grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 gap-y-0.5 py-3.5', columns]}
+          >
+            <span class="row-title col-span-3 text-[1.4375rem] leading-tight font-semibold md:order-2 md:col-span-1">
+              {signTitle(data.title)}
+            </span>
+            <time datetime={data.date.toISOString()} class="text-gamma md:order-1">
+              {formatDate(data.date)}
+            </time>
+            <span class="flex items-center gap-2 md:order-3">
+              <span aria-hidden="true" class:list={['size-3.5 rounded-full', lineColor[data.line]]} />
+              {data.line}
+            </span>
+            <span class="font-semibold md:order-4">{data.readingTime} min</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
 </Layout>
+
+<script>
+  const filter = document.getElementById('line-filter');
+  const buttons = filter?.querySelectorAll<HTMLButtonElement>('button') ?? [];
+  const rows = document.querySelectorAll<HTMLLIElement>('#timetable > li');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      let year: string | undefined;
+      for (const row of rows) {
+        row.hidden = Boolean(button.dataset.line) && row.dataset.line !== button.dataset.line;
+        if (row.hidden) continue;
+        // The heavy rule marks the first visible post of each year.
+        row.toggleAttribute('data-new-year', row.dataset.year !== year);
+        year = row.dataset.year;
+      }
+    });
+  }
+  filter?.classList.remove('invisible');
+</script>

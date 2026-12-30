@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { lines } from './lib/lines';
 
 const blog = defineCollection({
   // One folder per post: src/content/blog/<slug>/index.md, with images in assets/.
@@ -17,6 +18,8 @@ const blog = defineCollection({
       /** Search and link-preview description, about 120–155 characters. Falls back to the summary. */
       description: z.string().optional(),
       tags: z.array(z.string()).default([]),
+      /** Which railway line the post runs on: its colour and filter on the blog page. */
+      line: z.enum(lines),
       readingTime: z.number(),
       cover: image().optional(),
       /** Where an older post was first published (Medium, dev.to, …). This site is now the canonical copy. */

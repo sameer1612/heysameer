@@ -1,28 +1,71 @@
+/* Night service (dark) is the default; day service (light) overrides it. */
 :root {
-  --alpha: #1d2021;
-  --beta: #3c3836;
-  --gamma: #a89984;
-  --delta: #ebdbb2;
-  --accent: #b57614;
-  --accent-hover: #fabd2f;
+  --alpha: #0d131c;
+  --beta: #1a2330;
+  --gamma: #a7b0bb;
+  --delta: #eef1f4;
+  --rule: #2c3643;
+  --accent: #ffcb05;
+  --accent-hover: #ffe27a;
+  --hover: #ffcb05;
+  --panel-edge: #2c3643;
 }
 
 :root[data-theme='light'] {
-  --alpha: #fbf8ec;
-  --beta: #f2ebd3;
-  --gamma: #6c6158;
-  --delta: #3c3836;
-  --accent: #b57614;
-  --accent-hover: #af3a03;
+  --alpha: #f3f5f6;
+  --beta: #e4e9ed;
+  --gamma: #54575b;
+  --delta: #14130e;
+  --rule: #c9ced2;
+  --accent: #173f8a;
+  /* The route line's blue. Night keeps yellow: this is too dim on dark. */
+  --accent-hover: var(--color-line-backend);
+  --hover: var(--color-line-backend);
+  --panel-edge: transparent;
+}
+
+/* The 404 page is the one place the purple gradient may live, in either theme. */
+.sidings {
+  --delta: #ffffff;
+  --gamma: #e9ddff;
+  --accent: #ffcb05;
+  --accent-hover: #ffe27a;
+  --hover: #ffcb05;
+  background: linear-gradient(135deg, #4c1d95, #7c3aed 55%, #a21caf);
 }
 
 @theme inline {
-  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
+  --font-devanagari: 'Sameer Devanagari', 'Anek Latin Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --color-alpha: var(--alpha);
   --color-beta: var(--beta);
   --color-gamma: var(--gamma);
   --color-delta: var(--delta);
+  --color-rule: var(--rule);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-hover: var(--hover);
+  --color-panel-edge: var(--panel-edge);
+}
+
+/* Station fittings: painted signs, boards and tickets look the same day and night. */
+@theme {
+  --color-sign: #ffcb05;
+  --color-sign-pale: #ffe27a;
+  --color-sign-dot: #b88f00;
+  --color-coal: #14130e;
+  --color-coal-rule: #3a392f;
+  --color-flap: #2f2e25;
+  --color-chalk: #f3f5f6;
+  --color-ash: #c9c6b6;
+  --color-go: #7fe0a0;
+  --color-stop: #ff8a80;
+  --color-ticket: #c9ddf3;
+  --color-ticket-soft: #3b4a5e;
+  --color-ticket-tear: #6f8baa;
+  --color-line-backend: #2f62bf;
+  --color-line-web: #1f8a5b;
+  --color-line-rails: #d3322b;
+  --color-line-craft: #e07b00;
 }

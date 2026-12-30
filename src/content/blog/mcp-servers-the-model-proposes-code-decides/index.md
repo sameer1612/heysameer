@@ -4,6 +4,7 @@ date: 2026-12-13
 summary: "My MCP server started as a hello tool over stdio. Now an AI assistant plans and prices real trips with it. Here's what any MCP server needs once real money and real people show up, so the model can talk all it likes but never gets the final say."
 description: "Lessons from building a production MCP server: tool descriptions as UI, one registry for checks, errors an agent can act on, and code that decides."
 tags: ["mcp", "ai", "backend", "typescript"]
+line: "Backend"
 readingTime: 11
 cover: "./assets/cover.webp"
 ---

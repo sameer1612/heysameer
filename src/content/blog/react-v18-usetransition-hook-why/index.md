@@ -4,6 +4,7 @@ date: 2022-05-15
 summary: "React v18 introduced the useTransition hook, which may seem like just another hook but let’s look into the use and the indications it lays down for the future. Long long back, React hinted about the concept of concurrent mode, whose implementation was a mystery in itself."
 description: "What the useTransition hook in React 18 solves, how it keeps typing responsive during heavy renders, and how it compares to debouncing."
 tags: ["javascript","react","programming","webdev"]
+line: "Web"
 readingTime: 3
 cover: "./assets/cover.webp"
 originalUrl: "https://sameer-kumar-1612.medium.com/react-v18-usetransition-hook-why-f5d8880dc64d"

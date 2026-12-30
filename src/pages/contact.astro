@@ -9,68 +9,87 @@ const links = [
   { name: 'Medium', url: 'https://medium.com/@sameer-kumar-1612', handle: '@sameer-kumar-1612' },
   { name: 'Resume', url: '/resume.pdf', handle: 'PDF' },
 ];
+
+const fare = [
+  ['Valid', 'Any day'],
+  ['Class', 'General'],
+  ['Fare', 'One hello'],
+];
 ---
 
 <Layout
   title="Contact"
   description="Get in touch with Sameer Kumar by email or on LinkedIn, GitHub and Medium, and download the resume."
 >
-  <section>
-    <div>
-      <h1 class="text-4xl font-semibold tracking-tight md:text-5xl">Contact</h1>
+  <h1 class="page-title">Enquiries</h1>
+  <p class="mt-5 max-w-[32em] text-[1.375rem]">
+    Email is the best way to reach me: for work, a question about a post, or just to say hello.
+  </p>
 
-      <div class="prose mt-8">
-        <p>Email is the best way to reach me — for work, a question about a post, or just to say hello.</p>
-      </div>
-
-      <p class="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-        <a href={`mailto:${email}`} class="link text-xl md:text-2xl">
-          {email}
-        </a>
-        <button
-          id="copy-email"
-          type="button"
-          data-email={email}
-          class="text-accent hover:text-accent-hover -my-3 cursor-pointer py-3 font-sans text-sm font-medium transition-colors"
-        >
-          Copy
-        </button>
-        <span id="copy-email-status" class="text-gamma font-sans text-sm" aria-live="polite"></span>
-      </p>
-
-      <ul class="border-beta divide-beta mt-12 divide-y border-y font-sans text-[0.9375rem]">
-        {links.map(link => (
-          <li>
-            <a
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex items-baseline justify-between gap-4 py-3.5"
-            >
-              <span class="text-delta group-hover:text-accent-hover font-medium transition-colors">{link.name}</span>
-              <span class="text-gamma">
-                {link.handle} <span aria-hidden="true">↗</span>
-                <span class="sr-only">(opens in new tab)</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+  <div class="bg-ticket text-coal mt-12 grid rounded-[0.625rem] md:grid-cols-[1fr_auto]">
+    <div class="p-[clamp(1.5rem,3.6vw,3.25rem)]">
+      <p class="text-xl font-semibold">Single ticket to my inbox</p>
+      <a
+        href={`mailto:${email}`}
+        class="hover:text-line-backend focus-visible:outline-coal mt-3.5 mb-7 block text-[clamp(1.25rem,3.7vw,3.25rem)] leading-[1.1] font-extrabold wrap-anywhere underline decoration-3 underline-offset-[0.14em]"
+      >
+        {email}
+      </a>
+      <button
+        id="copy-email"
+        type="button"
+        data-email={email}
+        class="btn bg-coal text-sign focus-visible:outline-coal"
+        aria-live="polite"
+      >
+        Copy address
+      </button>
     </div>
-  </section>
+    <dl
+      class="border-ticket-tear relative flex flex-col justify-center gap-4.5 border-dashed p-[clamp(1.5rem,3.6vw,3.25rem)] max-md:border-t-3 md:border-l-3 md:pr-19"
+    >
+      {/* Punched notches at both ends of the tear line. */}
+      <div aria-hidden="true" class="bg-alpha absolute -top-[1.09rem] -left-4 size-8 rounded-full md:-top-4 md:-left-[1.09rem]"></div>
+      <div aria-hidden="true" class="bg-alpha absolute size-8 rounded-full max-md:-top-[1.09rem] max-md:-right-4 md:-bottom-4 md:-left-[1.09rem]"></div>
+      {fare.map(([label, value]) => (
+        <div>
+          <dt class="text-ticket-soft text-base">{label}</dt>
+          <dd class="text-[1.375rem] leading-tight font-bold">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <h2 class="mt-[clamp(3.5rem,7vw,5.5rem)] text-4xl leading-tight font-bold">Change here for</h2>
+  <ul class="border-delta divide-rule mt-4 divide-y border-y-2">
+    {links.map(link => (
+      <li>
+        <a
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="row-link flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
+        >
+          <span class="row-title text-[1.5625rem] leading-normal font-semibold">{link.name}</span>
+          <span class="text-gamma">
+            {link.handle}
+            <span class="sr-only">(opens in new tab)</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
 </Layout>
 
 <script>
   const button = document.getElementById('copy-email');
-  const status = document.getElementById('copy-email-status');
   button?.addEventListener('click', async () => {
-    if (!status) return;
     try {
       await navigator.clipboard.writeText(button.dataset.email ?? '');
-      status.textContent = 'Copied';
+      button.textContent = 'Copied';
     } catch {
-      status.textContent = 'Copy failed';
+      button.textContent = 'Copy failed';
     }
-    setTimeout(() => (status.textContent = ''), 2000);
+    setTimeout(() => (button.textContent = 'Copy address'), 2000);
   });
 </script>

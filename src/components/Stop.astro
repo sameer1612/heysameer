@@ -1,0 +1,45 @@
+---
+interface Props {
+  name: string;
+  detail: string;
+  period: string;
+  paragraphs?: string[];
+  /** Where the stop sits on the route: the current one is painted yellow. */
+  position?: 'current' | 'middle' | 'terminus';
+}
+
+const { name, detail, period, paragraphs = [], position = 'middle' } = Astro.props;
+---
+
+<li class="relative pl-13 not-last:pb-12 md:pl-17">
+  <span
+    aria-hidden="true"
+    class:list={[
+      'bg-line-backend absolute left-3 w-3',
+      position === 'current' ? 'top-4.5 bottom-0' : position === 'terminus' ? 'top-0 h-4.5' : 'inset-y-0',
+    ]}
+  >
+  </span>
+  <span
+    aria-hidden="true"
+    class:list={[
+      'absolute top-0.5 left-0 size-9 rounded-full border-7',
+      position === 'current' ? 'border-coal bg-sign ring-panel-edge ring-1' : 'border-line-backend bg-white',
+    ]}
+  >
+  </span>
+  <div class="grid gap-x-12 gap-y-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+    <div>
+      <h3 class="text-[1.75rem] leading-tight font-bold md:text-[2rem]">{name}</h3>
+      <p class="mt-1 font-semibold">{detail}</p>
+      <p class="text-gamma mt-0.5">{period}</p>
+    </div>
+    {paragraphs.length > 0 && (
+      <div class="space-y-3 md:pt-1.5">
+        {paragraphs.map(line => (
+          <p>{line}</p>
+        ))}
+      </div>
+    )}
+  </div>
+</li>

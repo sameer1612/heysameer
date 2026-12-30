@@ -5,7 +5,7 @@ export type Testimonial = {
   relationship: string;
   /** ISO date the recommendation was written on LinkedIn. */
   date: string;
-  /** Paragraphs, verbatim from LinkedIn. */
+  /** Paragraphs from LinkedIn, verbatim apart from fixed typos. */
   content: string[];
   featured?: boolean;
 };
@@ -20,7 +20,7 @@ export const testimonials: Testimonial[] = [
     date: '2025-03-13',
     featured: true,
     content: [
-      'At Foolproof, we worked with Sameer on a client account. Sameer was excellent, and onboarded to the project very quickly, took to the work like a duck out of water, and was a constant source of truth for the designers throughout the development setup and process. We had a short turn around time, so having Sameer be authoritative and give us the insight we needed to tweak and change the componentry for the design libraries sped up the process and created alignment all around. the stakeholders were impressed with the speed of the work and delivery and it was refreshing to work with a developer who was building daily and sharing work reguly. Would highly recommend Sameer. He would make a great addition to any team. All the best, Sameer.',
+      'At Foolproof, we worked with Sameer on a client account. Sameer was excellent, and onboarded to the project very quickly, took to the work like a duck to water, and was a constant source of truth for the designers throughout the development setup and process. We had a short turn around time, so having Sameer be authoritative and give us the insight we needed to tweak and change the componentry for the design libraries sped up the process and created alignment all around. the stakeholders were impressed with the speed of the work and delivery and it was refreshing to work with a developer who was building daily and sharing work regularly. Would highly recommend Sameer. He would make a great addition to any team. All the best, Sameer.',
     ],
   },
   {

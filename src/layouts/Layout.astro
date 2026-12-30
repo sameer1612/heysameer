@@ -6,8 +6,8 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
-  /** Vertically center short pages between header and footer. */
-  center?: boolean;
+  /** Extra classes for the body, e.g. a page-wide background. */
+  bodyClass?: string;
   description?: string;
   canonical?: string;
   image?: string;
@@ -20,7 +20,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, center = false, description, canonical, image, type, published, tags, noindex } = Astro.props;
+const { title, bodyClass, description, canonical, image, type, published, tags, noindex } = Astro.props;
 const suffixed = `${title} · Sameer Kumar`;
 // Long post titles drop the site suffix so search results don't truncate them.
 const fullTitle = !title ? 'Sameer Kumar · Senior Lead of Engineering' : suffixed.length <= 60 ? suffixed : title;
@@ -31,7 +31,9 @@ const fullTitle = !title ? 'Sameer Kumar · Senior Lead of Engineering' : suffix
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/images/ninja.webp" type="image/webp" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/images/icon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <script is:inline>
@@ -65,9 +67,9 @@ const fullTitle = !title ? 'Sameer Kumar · Senior Lead of Engineering' : suffix
       noindex={noindex}
     />
   </head>
-  <body class="mx-auto flex min-h-dvh w-full flex-col px-5 md:w-[80vw] md:px-0">
+  <body class:list={['flex min-h-dvh flex-col', bodyClass]}>
     <Header />
-    <main class:list={['grow py-12 md:py-20', center && 'flex flex-col justify-center']}>
+    <main class="wrap grow pt-5 pb-16 md:pt-8 md:pb-28">
       <slot />
     </main>
     <Footer />

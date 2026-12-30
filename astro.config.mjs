@@ -8,9 +8,8 @@ export default defineConfig({
   site: 'https://hi-sameer.web.app',
   markdown: {
     shikiConfig: {
-      // Colors are applied per site theme in global.css, so code follows the light/dark switch.
-      themes: { light: 'gruvbox-light-medium', dark: 'gruvbox-dark-medium' },
-      defaultColor: false,
+      // One dark palette in both themes: code blocks look like the station boards (see global.css).
+      theme: 'gruvbox-dark-medium',
     },
   },
   vite: {

@@ -1,28 +1,24 @@
 ---
+import { formatDate } from '../lib/posts';
 import type { Testimonial } from '../data/testimonials';
 
 interface Props {
   testimonial: Testimonial;
-  featured?: boolean;
 }
 
-const { testimonial: t, featured = false } = Astro.props;
-const date = new Date(t.date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const { testimonial: t } = Astro.props;
+const monthYear = formatDate(new Date(t.date)).replace(/^\d+ /, '');
 ---
 
-<figure class:list={['border-l-2 pl-5 md:pl-6', featured ? 'border-accent/60' : 'border-beta']}>
-  <blockquote class="prose">
+<figure class="border-delta grid gap-x-12 gap-y-3 border-t-2 py-6 md:grid-cols-[16.25rem_minmax(0,40em)]">
+  <blockquote class="space-y-3 md:order-2">
     {t.content.map(paragraph => (
       <p>{paragraph}</p>
     ))}
   </blockquote>
-  <figcaption class="mt-4 font-sans text-sm leading-relaxed">
-    <a href={t.profile} target="_blank" rel="noopener noreferrer" class="link text-delta font-medium">
-      {t.author}
-    </a>
-    <span class="text-gamma"> · {t.designation}</span>
-    <span class="text-gamma block">
-      {t.relationship} · <time datetime={t.date}>{date}</time>
-    </span>
+  <figcaption class="text-gamma text-[1.0625rem] leading-snug md:order-1">
+    <a href={t.profile} target="_blank" rel="noopener noreferrer" class="link text-[1.1875rem] font-bold">{t.author}</a>
+    <span class="mt-1 block">{t.designation}</span>
+    <span class="mt-1 block">{t.relationship}, <time datetime={t.date}>{monthYear}</time></span>
   </figcaption>
 </figure>

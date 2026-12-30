@@ -4,6 +4,7 @@ date: 2022-01-22
 summary: "I have been discussing many topics in my blog but it’s time to start from the root once again. In this blog and upcoming few we’ll discuss how to attempt general competitive programming questions, no fancy data structures or algorithms, but thinking outside the box and cooking up some good enough solutions together."
 description: "Solving the Product of Array Except Self problem step by step, from a brute-force approach to an O(n) solution without division, with code."
 tags: ["algorithms","codenewbie","tutorial","computerscience"]
+line: "Craft"
 readingTime: 3
 cover: "./assets/cover.webp"
 originalUrl: "https://dev.to/sameer1612/01-product-of-array-except-self-20ak"
