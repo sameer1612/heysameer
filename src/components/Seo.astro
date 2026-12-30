@@ -4,7 +4,7 @@ interface Props {
   description?: string;
   /** Absolute canonical URL; defaults to this page on the site. */
   canonical?: string;
-  /** Image path or absolute URL for link previews; defaults to the portrait. */
+  /** Image path or absolute URL for link previews; defaults to the site's share image. */
   image?: string;
   /** Alt text for the preview image. */
   imageAlt?: string;
@@ -30,7 +30,7 @@ const {
   image,
   type = 'website',
   headline = title,
-  imageAlt = image ? headline : 'Portrait of Sameer Kumar',
+  imageAlt = image ? headline : 'Sameer Kumar, quietly engineering.',
   published,
   tags = [],
   noindex = false,
@@ -39,9 +39,7 @@ const {
 // Previews already show og:site_name, so posts drop the site suffix from their card title.
 const socialTitle = type === 'article' ? headline : title;
 
-const imageUrl = new URL(image ?? '/images/sameer.webp', Astro.site).href;
-// A wide preview suits a post cover; the square portrait would be cropped, so it gets the small card.
-const twitterCard = image ? 'summary_large_image' : 'summary';
+const imageUrl = new URL(image ?? '/images/share.png', Astro.site).href;
 
 const person = {
   '@type': 'Person',
@@ -110,7 +108,7 @@ const structuredData =
 {published && <meta property="article:published_time" content={published.toISOString()} />}
 
 <!-- Twitter Card Meta Tags -->
-<meta name="twitter:card" content={twitterCard} />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={socialTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />

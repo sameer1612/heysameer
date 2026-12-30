@@ -1,38 +1,42 @@
 ---
-import Stop from '../components/Stop.astro';
-import Testimonial from '../components/Testimonial.astro';
+import TestimonialCard from '../components/Testimonial.astro';
 import Layout from '../layouts/Layout.astro';
 import { journeyList } from '../data/journey';
-import { testimonials } from '../data/testimonials';
+import { testimonials, type Testimonial } from '../data/testimonials';
 
 const featured = testimonials.filter(t => t.featured);
 const others = testimonials.filter(t => !t.featured);
-const paragraphs = (text: string) =>
-  text
-    .split('\n')
-    .map(line => line.trim())
-    .filter(Boolean);
 
-// Newest first, so the very first role is where the train is now.
-const stops = journeyList.flatMap(company => company.roles.map(role => ({ company: company.title, ...role })));
+// Masonry: each card joins the shorter column, featured ones first. Heights are guessed from the text length,
+// plus about 260 characters' worth for the name and padding.
+const columns = [0, 1].map(() => ({ height: 0, cards: [] as { testimonial: Testimonial; order: number }[] }));
+for (const [order, testimonial] of [...featured, ...others].entries()) {
+  const column = columns[0].height <= columns[1].height ? columns[0] : columns[1];
+  column.cards.push({ testimonial, order });
+  column.height += testimonial.content.join('').length + 260;
+}
+
+// Newest first.
+const roles = journeyList.flatMap(company => company.roles.map(role => ({ company: company.title, ...role })));
 ---
 
 <Layout
   title="About"
+  bodyClass="paper-peach"
   description="About Sameer Kumar: career journey, a focus on architecture, performance and platform design, and what colleagues say about working together."
 >
   <!-- One column of text; the photo stands beside it, stretched to the same height on wide screens. -->
-  <div class="grid gap-x-14 gap-y-7 md:grid-cols-[minmax(0,1fr)_15rem] md:grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1fr)_21rem]">
+  <div class="grid gap-x-14 gap-y-7 md:grid-cols-[minmax(0,1fr)_15rem] md:grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,46rem)_21rem]">
     <h1 class="page-title">Hey, I’m Sameer.</h1>
     <img
       src="/images/sameer-bw-portrait.webp"
       alt="Portrait of Sameer Kumar"
       width="680"
       height="720"
-      class="h-48 w-40 mask-b-from-70% mask-b-to-100% object-cover md:col-start-2 md:row-span-2 md:row-start-1 md:h-72 md:w-full lg:h-0 lg:min-h-full"
+      class="h-48 w-40 mask-b-from-70% mask-b-to-100% mask-no-repeat object-cover md:col-start-2 md:row-span-2 md:row-start-1 md:h-72 md:w-full lg:h-0 lg:min-h-full"
     />
-    <div class="space-y-5 text-xl leading-normal text-pretty">
-      <p class="text-[clamp(1.5rem,2.2vw,1.875rem)] leading-[1.3] font-semibold">
+    <div class="space-y-5 text-lg leading-relaxed text-pretty">
+      <p class="text-[1.375rem] leading-[1.4] font-semibold">
         I enjoy building scalable products, modernizing messy systems, and turning complicated workflows into clean,
         maintainable solutions.
       </p>
@@ -49,41 +53,63 @@ const stops = journeyList.flatMap(company => company.roles.map(role => ({ compan
     </div>
   </div>
 
-  <section aria-labelledby="route" class="mt-[clamp(3.5rem,8vw,7rem)]">
-    <h2 id="route" class="section-title">The route so far</h2>
-    <ol class="mt-10">
-      {stops.map(({ company, position, period, description }, i) => (
-        <Stop
-          name={company}
-          detail={position}
-          period={period}
-          paragraphs={paragraphs(description)}
-          position={i === 0 ? 'current' : 'middle'}
-        />
+  <section aria-labelledby="journey" class="mt-20 md:mt-28">
+    <h2 id="journey" class="section-title">Where I’ve worked</h2>
+    <ol class="divide-rule divide-y">
+      {roles.map(({ company, position, period, summary, points, stack }) => (
+        <li class="grid gap-x-12 gap-y-3 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+          <div>
+            <h3 class="text-xl leading-snug font-semibold">{company}</h3>
+            <p class="mt-1">{position}</p>
+            <p class="text-gamma mt-0.5 text-base">{period}</p>
+          </div>
+          <div class="max-w-[46rem]">
+            <p class="font-medium">{summary}</p>
+            {points && (
+              <ul class="marker:text-gamma mt-3 list-disc space-y-1.5 pl-5">
+                {points.map(point => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            )}
+            {stack && <p class="text-gamma mt-3 text-base">{stack}</p>}
+          </div>
+        </li>
       ))}
-      <Stop
-        name="Silicon Institute of Technology"
-        detail="B.Tech, Computer Science and Engineering"
-        period="2015 – 2019"
-        position="terminus"
-      />
+      <li class="py-8">
+        <h3 class="text-xl leading-snug font-semibold">Silicon Institute of Technology</h3>
+        <p class="mt-1">B.Tech, Computer Science and Engineering</p>
+        <p class="text-gamma mt-0.5 text-base">2015 – 2019</p>
+      </li>
     </ol>
   </section>
 
-  <section aria-labelledby="feedback" class="mt-[clamp(3.5rem,8vw,7rem)]">
-    <h2 id="feedback" class="section-title mb-8">Passenger feedback</h2>
-    {featured.map(t => (
-      <Testimonial testimonial={t} />
-    ))}
-
-    <details class="group">
-      <summary class="btn bg-sign text-coal mt-2 group-open:mb-8 [&::-webkit-details-marker]:hidden">
-        <span class="group-open:hidden">Read {others.length} more</span>
-        <span class="hidden group-open:inline">Show fewer</span>
-      </summary>
-      {others.map(t => (
-        <Testimonial testimonial={t} />
+  <section aria-labelledby="feedback" class="mt-20 md:mt-28">
+    <h2 id="feedback" class="section-title mb-6">What colleagues say</h2>
+    <!-- On phones the columns dissolve into one list, and the order puts the cards back in sequence. -->
+    <div class="flex flex-col gap-6 md:flex-row md:items-start">
+      {columns.map(({ cards }) => (
+        <div class="contents md:flex md:min-w-0 md:flex-1 md:flex-col md:gap-6">
+          {cards.map(({ testimonial, order }) => (
+            <div style={`order: ${order}`} hidden={!testimonial.featured} data-more={!testimonial.featured || undefined}>
+              <TestimonialCard testimonial={testimonial} />
+            </div>
+          ))}
+        </div>
       ))}
-    </details>
+    </div>
+    <button id="more-feedback" type="button" aria-expanded="false" class="group btn mt-8">
+      <span class="group-aria-expanded:hidden">Read {others.length} more</span>
+      <span class="hidden group-aria-expanded:inline">Show fewer</span>
+    </button>
   </section>
 </Layout>
+
+<script>
+  const button = document.getElementById('more-feedback');
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    for (const card of document.querySelectorAll<HTMLElement>('[data-more]')) card.hidden = !open;
+  });
+</script>

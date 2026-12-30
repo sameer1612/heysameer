@@ -15,8 +15,8 @@
     "format:check": "bun fmt --check"
   },
   "dependencies": {
-    "@fontsource-variable/anek-latin": "6.0.1",
-    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@fontsource-variable/inter": "6.0.2",
+    "@fontsource-variable/jetbrains-mono": "6.0.2",
     "astro": "7.5.5"
   },
   "devDependencies": {

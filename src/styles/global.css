@@ -1,19 +1,9 @@
 @import 'tailwindcss';
 @import './theme.css';
 
-@import '@fontsource-variable/anek-latin';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
-
-/*
- * Anek Devanagari ExtraBold (SIL Open Font License), cut down to the letters of the name on the
- * home page sign. A different spelling may need letters this file doesn't have.
- */
-@font-face {
-  font-family: 'Sameer Devanagari';
-  font-weight: 800;
-  font-display: swap;
-  src: url('../assets/fonts/name-devanagari.woff2') format('woff2');
-}
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/jetbrains-mono/wght-italic.css';
 
 /* Pages fade into each other. Browser-native, so no router or script; without support they just load. */
 @media (prefers-reduced-motion: no-preference) {
@@ -27,14 +17,11 @@
   }
 }
 
-/*
- * Links turn route blue by day and sign yellow by night on hover: text-accent-hover for links already in the accent colour, text-hover for
- * plain ones. A whole-row link (.row-link) recolours just its title.
- */
+/* A whole-row link (.row-link) recolours just its title. */
 @utility row-title {
   @media (hover: hover) {
     .row-link:hover & {
-      color: var(--hover);
+      color: var(--accent);
     }
   }
 }
@@ -50,11 +37,11 @@
   }
 
   body {
-    @apply text-delta text-[1.1875rem];
+    @apply bg-alpha text-delta text-lg tracking-[-0.011em];
   }
 
   ::selection {
-    @apply bg-sign text-coal;
+    @apply bg-marker text-marker-ink;
   }
 
   :focus-visible {
@@ -64,26 +51,45 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[77.5rem] px-5 md:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[87.5rem] px-5 md:px-8 lg:px-12;
+  }
+
+  /* Post cards: three per row on desktop. */
+  .post-grid {
+    @apply grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3;
   }
 
   .page-title {
-    @apply text-[clamp(2.75rem,7vw,6.25rem)] leading-none font-extrabold;
+    @apply text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance;
   }
 
   .section-title {
-    @apply text-[clamp(2.125rem,4vw,3.5rem)] leading-[1.05] font-bold;
+    @apply text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.15] font-semibold tracking-[-0.0225em];
   }
 
-  /* Dark panels: the departures board, code blocks. Outlined at night, when the page is dark too. */
-  .panel {
-    @apply bg-coal text-chalk ring-panel-edge rounded-md ring-1;
-    /* Titles on the boards are yellow already, so they go paler. */
-    --hover: var(--color-sign-pale);
+  /* White paper lying on the tinted page. */
+  .sheet {
+    @apply bg-sheet rounded-xl;
+    box-shadow:
+      inset 0 0 0 1px rgb(127 127 127 / 0.14),
+      0 2px 4px -1px rgb(0 0 0 / 0.05),
+      0 8px 16px -4px rgb(0 0 0 / 0.05),
+      0 20px 32px -12px rgb(0 0 0 / 0.06);
+  }
+
+  /* Yellow marker pen. For the few words that matter, mostly other people's. */
+  .marker {
+    @apply bg-marker text-marker-ink box-decoration-clone px-[0.12em] font-semibold;
+  }
+
+  /* In big headings: start below the line above's commas, and line the words up with the text around them. */
+  .page-title .marker {
+    @apply mx-[-0.12em] bg-transparent;
+    background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 100% / 100% 86%;
   }
 
   .btn {
-    @apply inline-flex min-h-12 cursor-pointer items-center rounded px-6 font-bold;
+    @apply bg-action hover:bg-action-hover inline-flex min-h-12 cursor-pointer items-center rounded-lg px-5 font-medium text-white;
   }
 
   .link {
@@ -92,7 +98,7 @@
 
   /* Article content (blog posts). */
   .prose {
-    @apply text-lg leading-[1.6] md:text-xl md:leading-[1.6];
+    @apply text-lg leading-[1.65] lg:text-xl lg:leading-[1.65];
   }
 
   .prose > * + * {
@@ -100,11 +106,11 @@
   }
 
   .prose :is(h1, h2) {
-    @apply mt-14 scroll-mt-6 text-[1.75rem] leading-[1.15] font-bold md:text-[2.125rem];
+    @apply mt-14 scroll-mt-6 text-[1.625rem] leading-[1.2] font-semibold tracking-[-0.0225em] md:text-[1.875rem];
   }
 
   .prose h3 {
-    @apply mt-10 scroll-mt-6 text-2xl leading-tight font-bold;
+    @apply mt-10 scroll-mt-6 text-xl leading-tight font-semibold;
   }
 
   .prose :is(h4, h5, h6) {
@@ -145,7 +151,7 @@
   }
 
   .prose blockquote {
-    @apply bg-beta rounded-md px-6 py-5;
+    @apply bg-beta rounded-xl px-6 py-5;
   }
 
   .prose blockquote > * + * {
@@ -192,11 +198,11 @@
   }
 
   .prose pre {
-    @apply ring-panel-edge overflow-x-auto rounded-md px-6 py-5 font-mono text-[0.9375rem] leading-relaxed ring-1;
+    @apply overflow-x-auto rounded-xl px-6 py-5 font-mono text-sm leading-relaxed tracking-normal;
   }
 
   .code-copy {
-    @apply bg-flap text-chalk hover:text-sign absolute top-2 right-2 cursor-pointer rounded-sm px-2.5 py-1 text-base opacity-0 focus-visible:opacity-100;
+    @apply bg-code-button text-delta hover:text-accent absolute top-2 right-2 cursor-pointer rounded-sm px-2.5 py-1 text-base opacity-0 focus-visible:opacity-100;
   }
 
   .code-block:hover .code-copy {
@@ -210,8 +216,24 @@
     }
   }
 
-  /* Shiki sets the Gruvbox background inline; code sits on the same black as the station boards. */
+  /* Shiki writes both palettes as variables. Light is picked here, dark below. */
   .prose .astro-code {
-    background-color: var(--color-coal) !important;
+    background-color: var(--code);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .prose .astro-code,
+  .prose .astro-code span {
+    color: var(--shiki-light);
+  }
+
+  /* Comments in italic. The GitHub themes only mark them by colour. */
+  .prose .astro-code span[style*='--shiki-light:#6A737D'] {
+    font-style: italic;
+  }
+
+  [data-theme='dark'] .prose .astro-code,
+  [data-theme='dark'] .prose .astro-code span {
+    color: var(--shiki-dark);
   }
 }

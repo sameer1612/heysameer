@@ -11,7 +11,7 @@ export const formatDate = (date: Date, month: 'short' | 'long' = 'short') => {
   return `${date.getUTCDate()} ${name} ${date.getUTCFullYear()}`;
 };
 
-/** A title without its emoji, for the signs and boards. */
+/** A title without its emoji, for headings and lists. */
 export const signTitle = (title: string) =>
   title
     .replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200d\ufe0f]/gu, '')

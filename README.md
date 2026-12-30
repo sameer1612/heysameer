@@ -2,7 +2,7 @@
 
 My personal site and blog, live at **https://hi-sameer.web.app**.
 
-Dressed up as an Indian railway station: Home, About, Contact, and a blog with posts going back to 2021, some of them originally published on Medium and dev.to and now living here as the canonical copy.
+Plain paper, short sentences and a yellow marker, after Basecamp's site: Home, About, Contact, and a blog with posts going back to 2021, some of them originally published on Medium and dev.to and now living here as the canonical copy.
 
 ## Stack
 
@@ -31,7 +31,7 @@ There are no tests. If `bun run build` passes, the site is fine.
 | `src/layouts/Layout.astro`         | Wraps every page: head, theme script, header, footer  |
 | `src/content/blog/<slug>/index.md` | One folder per post, images in `assets/`              |
 | `src/content.config.ts`            | Blog frontmatter schema                               |
-| `src/lib/`                         | Post helpers and the blog's railway lines             |
+| `src/lib/`                         | Post helpers and the blog's topics                    |
 | `src/data/`                        | Career journey and testimonials for the About page    |
 | `src/styles/theme.css`             | Colour variables for the light and dark themes        |
 | `src/styles/global.css`            | Everything else, including article text               |
@@ -59,7 +59,7 @@ Only `title`, `date`, `summary`, `line` and `readingTime` are required. Posts ar
 
 ## Theme
 
-Day (light) and night (dark) service follow your browser's `prefers-color-scheme`. The toggle in the footer overrides it for 5 minutes (kept in `sessionStorage`), then the browser setting wins again.
+Light and dark follow your browser's `prefers-color-scheme`. The toggle in the footer overrides it for 5 minutes (kept in `sessionStorage`), then the browser setting wins again.
 
 ## Deploying
 

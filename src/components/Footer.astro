@@ -1,19 +1,9 @@
-<footer class="bg-coal text-chalk">
-  <!-- The tactile yellow line at the platform edge. -->
-  <div
-    aria-hidden="true"
-    class="bg-sign h-9 bg-[radial-gradient(circle,var(--color-sign-dot)_4px,transparent_4.5px)] bg-size-[18px_18px] bg-center"
-  >
-  </div>
-  <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-6 text-[1.0625rem]">
-    <p>Please stand behind the yellow line.</p>
-    <button
-      id="theme-toggle"
-      type="button"
-      class="border-sign text-sign hover:bg-sign hover:text-coal focus-visible:outline-sign min-h-11 cursor-pointer rounded border-2 px-4.5 font-semibold"
-    >
-      <span class="in-data-[theme=light]:hidden">Switch to day service</span>
-      <span class="hidden in-data-[theme=light]:inline">Switch to night service</span>
+<footer class="wrap">
+  <div class="border-rule text-gamma flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t py-6 text-base">
+    <p>That’s all. Thanks for reading.</p>
+    <button id="theme-toggle" type="button" class="link min-h-11 cursor-pointer font-medium">
+      <span class="in-data-[theme=light]:hidden">Switch to light</span>
+      <span class="hidden in-data-[theme=light]:inline">Switch to dark</span>
     </button>
   </div>
 </footer>

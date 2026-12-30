@@ -10,75 +10,52 @@ const links = [
   { name: 'Resume', url: '/resume.pdf', handle: 'PDF' },
 ];
 
-const fare = [
-  ['Valid', 'Any day'],
-  ['Class', 'General'],
-  ['Fare', 'One hello'],
-];
 ---
 
 <Layout
   title="Contact"
+  bodyClass="paper-rose"
   description="Get in touch with Sameer Kumar by email or on LinkedIn, GitHub and Medium, and download the resume."
 >
-  <h1 class="page-title">Enquiries</h1>
-  <p class="mt-5 max-w-[32em] text-[1.375rem]">
+  <h1 class="page-title">Say hello</h1>
+  <p class="mt-5 max-w-[34em] text-xl leading-relaxed">
     Email is the best way to reach me: for work, a question about a post, or just to say hello.
   </p>
 
-  <div class="bg-ticket text-coal mt-12 grid rounded-[0.625rem] md:grid-cols-[1fr_auto]">
-    <div class="p-[clamp(1.5rem,3.6vw,3.25rem)]">
-      <p class="text-xl font-semibold">Single ticket to my inbox</p>
+  <div class="mt-10 grid gap-4 md:gap-6 lg:grid-cols-2">
+    <div class="sheet flex flex-col items-start justify-center p-7 md:p-10">
+      <p class="text-gamma">My inbox is open. So is my mind, mostly.</p>
       <a
         href={`mailto:${email}`}
-        class="hover:text-line-backend focus-visible:outline-coal mt-3.5 mb-7 block text-[clamp(1.25rem,3.7vw,3.25rem)] leading-[1.1] font-extrabold wrap-anywhere underline decoration-3 underline-offset-[0.14em]"
+        class="link mt-2 mb-7 block text-[clamp(1.25rem,3.6vw,2.25rem)] leading-tight font-semibold tracking-[-0.0225em] wrap-anywhere"
       >
         {email}
       </a>
-      <button
-        id="copy-email"
-        type="button"
-        data-email={email}
-        class="btn bg-coal text-sign focus-visible:outline-coal"
-        aria-live="polite"
-      >
-        Copy address
-      </button>
+      <button id="copy-email" type="button" data-email={email} class="btn" aria-live="polite">Copy address</button>
     </div>
-    <dl
-      class="border-ticket-tear relative flex flex-col justify-center gap-4.5 border-dashed p-[clamp(1.5rem,3.6vw,3.25rem)] max-md:border-t-3 md:border-l-3 md:pr-19"
-    >
-      {/* Punched notches at both ends of the tear line. */}
-      <div aria-hidden="true" class="bg-alpha absolute -top-[1.09rem] -left-4 size-8 rounded-full md:-top-4 md:-left-[1.09rem]"></div>
-      <div aria-hidden="true" class="bg-alpha absolute size-8 rounded-full max-md:-top-[1.09rem] max-md:-right-4 md:-bottom-4 md:-left-[1.09rem]"></div>
-      {fare.map(([label, value]) => (
-        <div>
-          <dt class="text-ticket-soft text-base">{label}</dt>
-          <dd class="text-[1.375rem] leading-tight font-bold">{value}</dd>
-        </div>
-      ))}
-    </dl>
-  </div>
 
-  <h2 class="mt-[clamp(3.5rem,7vw,5.5rem)] text-4xl leading-tight font-bold">Change here for</h2>
-  <ul class="border-delta divide-rule mt-4 divide-y border-y-2">
-    {links.map(link => (
-      <li>
-        <a
-          href={link.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="row-link flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
-        >
-          <span class="row-title text-[1.5625rem] leading-normal font-semibold">{link.name}</span>
-          <span class="text-gamma">
-            {link.handle}
-            <span class="sr-only">(opens in new tab)</span>
-          </span>
-        </a>
-      </li>
-    ))}
-  </ul>
+    <section class="sheet px-7 pt-7 pb-3 md:px-10 md:pt-10 md:pb-6">
+      <h2 class="section-title">Elsewhere</h2>
+      <ul class="divide-rule mt-3 divide-y">
+        {links.map(link => (
+          <li>
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="row-link flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4"
+            >
+              <span class="row-title text-xl leading-normal font-semibold">{link.name}</span>
+              <span class="text-gamma">
+                {link.handle}
+                <span class="sr-only">(opens in new tab)</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </Layout>
 
 <script>

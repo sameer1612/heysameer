@@ -1,27 +1,21 @@
 ---
-import Board from '../components/Board.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
   title="Page not found"
   description="This page doesn't exist. Head back home or browse the blog."
-  bodyClass="sidings"
+  bodyClass="purple-gradient"
   noindex
 >
-  <Board legs>
-    <h1 class="text-center text-[clamp(2rem,7.6vw,6.75rem)] leading-none font-extrabold uppercase">Page not found</h1>
-    <p class="mt-4.5 text-center text-[clamp(1.0625rem,1.8vw,1.625rem)] font-semibold">You slept past your stop.</p>
-  </Board>
-
-  <div class="mt-14 flex flex-wrap items-end justify-between gap-x-18 gap-y-8">
-    <p class="max-w-[24em] flex-[1_1_20rem] text-[clamp(1.375rem,2.2vw,1.875rem)] leading-[1.35] font-medium">
-      This is where we sent the purple gradient. It lives here now, alone, and nothing else on the line is allowed to
-      look like this.
+  <div class="max-w-[42rem]">
+    <h1 class="page-title">This page doesn’t exist. <span class="marker">The purple gradient does.</span></h1>
+    <p class="mt-7 text-xl leading-relaxed">
+      This is where we sent it. It lives here now, alone, and no other page is allowed to look like this.
     </p>
-    <div class="flex flex-wrap gap-3.5">
-      <a href="/" class="btn bg-sign text-coal">Take the next train home</a>
-      <a href="/blog" class="btn bg-coal text-chalk">Read the blog</a>
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href="/" class="btn">Take me home</a>
+      <a href="/blog" class="link py-2.5 font-medium">Read the blog</a>
     </div>
   </div>
 </Layout>

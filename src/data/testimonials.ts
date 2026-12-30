@@ -7,6 +7,8 @@ export type Testimonial = {
   date: string;
   /** Paragraphs from LinkedIn, verbatim apart from fixed typos. */
   content: string[];
+  /** The words to run the marker over. Must appear exactly in one of the paragraphs. */
+  highlight: string;
   featured?: boolean;
 };
 
@@ -19,6 +21,7 @@ export const testimonials: Testimonial[] = [
     relationship: 'Worked with Sameer but at different companies',
     date: '2025-03-13',
     featured: true,
+    highlight: 'took to the work like a duck to water',
     content: [
       'At Foolproof, we worked with Sameer on a client account. Sameer was excellent, and onboarded to the project very quickly, took to the work like a duck to water, and was a constant source of truth for the designers throughout the development setup and process. We had a short turn around time, so having Sameer be authoritative and give us the insight we needed to tweak and change the componentry for the design libraries sped up the process and created alignment all around. the stakeholders were impressed with the speed of the work and delivery and it was refreshing to work with a developer who was building daily and sharing work regularly. Would highly recommend Sameer. He would make a great addition to any team. All the best, Sameer.',
     ],
@@ -29,6 +32,7 @@ export const testimonials: Testimonial[] = [
     profile: 'https://www.linkedin.com/in/archit15singh/',
     relationship: 'Worked with Sameer on the same team',
     date: '2024-10-24',
+    highlight: 'It definitely made the team stronger.',
     content: [
       "I had the chance to work with Sameer at Tarka Labs, and he's an exceptional Software Engineer. His problem-solving skills and ability to create efficient solutions always stood out. He really knows how to tackle complex challenges and simplify them in a way that makes sense for everyone involved.",
       'What I appreciated most was how willing he was to share his knowledge. Anytime someone had a question or needed help, Sameer was always there to offer guidance. It definitely made the team stronger.',
@@ -41,6 +45,7 @@ export const testimonials: Testimonial[] = [
     relationship: 'Worked with Sameer but on different teams',
     date: '2024-09-16',
     featured: true,
+    highlight: 'he is as reliable as a sunrise every morning',
     content: [
       'Sameer and I worked on a common project. Though our roles were different, I have to say that he is as reliable as a sunrise every morning. His work speaks of quality. Even though I only got to see his front-end expertise, I am sure he is capable of picking up any problem statement thrown at him.',
     ],
@@ -51,6 +56,7 @@ export const testimonials: Testimonial[] = [
     profile: 'https://www.linkedin.com/in/amit-soni-dhn/',
     relationship: 'Worked with Sameer but on different teams',
     date: '2024-09-08',
+    highlight: 'needing little supervision',
     content: [
       "I had the pleasure of working with Sameer at Mindfire Solutions in Bhubaneswar, where he truly distinguished himself. His deep expertise in modern technologies like Ruby on Rails and JavaScript was evident, and he showcased remarkable technical skill along with a strong understanding of business requirements. Sameer communicated seamlessly with clients and product owners, needing little supervision and making significant contributions to project's success.",
       'Overall, collaborating with Sameer was an excellent experience. I highly recommend him for any role that would benefit from his outstanding skills and enthusiasm.',
@@ -63,6 +69,7 @@ export const testimonials: Testimonial[] = [
     relationship: 'Worked with Sameer on the same team',
     date: '2024-08-18',
     featured: true,
+    highlight: 'everything he touches is left in a better state than it was before',
     content: [
       'Sameer is an absolute pleasure to work with. During my time on his team, I found him to be incredibly approachable and easy-going. His confidence in his skills is clear, and he consistently ensures that everything he touches is left in a better state than it was before. It was a privilege to work with him, and I look forward to more future opportunities to be a part of his team!',
     ],
@@ -73,6 +80,7 @@ export const testimonials: Testimonial[] = [
     profile: 'https://www.linkedin.com/in/alokpatnaik1/',
     relationship: 'Worked with Sameer but at different companies',
     date: '2021-06-05',
+    highlight: 'He is an asset to any team he works with.',
     content: [
       'I have been collaborating with Sameer on a project for about 2 years. It is always a pleasure to discuss ideas with him for his in-depth knowledge of the subject. He is a thorough professional in his dealings - punctual, focused, sincere and dedicated. In addition, he is a friendly person to talk various topics. He is adventurous, would not hesitate to get in to new ideas and new technologies. I have enjoyed my collaboration with him and hope to continue for a long time. He is an asset to any team he works with.',
     ],
@@ -83,6 +91,7 @@ export const testimonials: Testimonial[] = [
     profile: 'https://www.linkedin.com/in/nirmalhota/',
     relationship: 'Managed Sameer directly',
     date: '2021-05-03',
+    highlight: 'I witnessed his quick growth and maturity of technology in him.',
     content: [
       'Sameer is a very technology passionate guy I have ever met. He has started his career in my team as an intern to fresher to a fully grown developer. I witnessed his quick growth and maturity of technology in him.',
     ],
@@ -93,6 +102,7 @@ export const testimonials: Testimonial[] = [
     profile: 'https://www.linkedin.com/in/rishavkr08/',
     relationship: 'Worked with Sameer on the same team',
     date: '2021-05-01',
+    highlight: "when it comes to Ruby on Rails, he's really good at it",
     content: [
       "Sameer's multitasking ability was unlike I've seen before. I've worked with many developers but when it comes to Ruby on Rails, he's really good at it. In short span of time, he has gained ample of experience in Ruby on Rails. Sameer will be a valuable asset to any company.",
     ],
@@ -103,6 +113,7 @@ export const testimonials: Testimonial[] = [
     profile: 'https://www.linkedin.com/in/jp-mohapatra/',
     relationship: 'Worked with Sameer on the same team',
     date: '2021-04-26',
+    highlight: 'Never forgets to add some extra efforts towards sharing the same knowledge among team mates.',
     content: [
       'He proves his uniqueness and dedication each time he get a chance to resolve complex issues or handling the client. Never forgets to add some extra efforts towards sharing the same knowledge among team mates. It was a pleasure working with Sameer and wish him a great future ahead.',
     ],
@@ -113,6 +124,7 @@ export const testimonials: Testimonial[] = [
     profile: 'https://www.linkedin.com/in/sahoosarthak/',
     relationship: 'Worked with Sameer on the same team',
     date: '2019-12-05',
+    highlight: 'He is a very good team player',
     content: [
       'Sameer is a very good learner of new technologies and worked in different projects with new technologies. He is a very good team player and his commitment for a work is one of the best thing.',
     ],
@@ -123,6 +135,7 @@ export const testimonials: Testimonial[] = [
     profile: 'https://www.linkedin.com/in/tchmishra/',
     relationship: "Was Sameer's teacher",
     date: '2019-01-07',
+    highlight: 'an exceptional student in terms of intellectual capability',
     content: [
       'Sameer was an exceptional student in terms of intellectual capability and his interest in development. He has undertaken projects in field of IOT and Web development. He was a technology enthusiast as well as a good teacher at college mentoring his fellows and junior students.',
     ],

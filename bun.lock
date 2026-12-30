@@ -5,8 +5,8 @@
     "": {
       "name": "hi-sameer",
       "dependencies": {
-        "@fontsource-variable/anek-latin": "6.0.1",
-        "@fontsource/ibm-plex-mono": "6.0.1",
+        "@fontsource-variable/inter": "6.0.2",
+        "@fontsource-variable/jetbrains-mono": "6.0.2",
         "astro": "7.5.5",
       },
       "devDependencies": {
@@ -94,9 +94,9 @@
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@2.2.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw=="],
 
-    "@fontsource-variable/anek-latin": ["@fontsource-variable/anek-latin@6.0.1", "", {}, "sha512-ysir/2O2QJrUzVNodoqs8PBE2kfGS4NYR1kg+umPZckgE7hMoRz9EFwF87oEHzcGM1sPcNdZIlo7ibnw2xGWhw=="],
+    "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.2", "", {}, "sha512-uAlj+iKhhJb1UCISBoaEvsUrZXHK/ku2MP63EB9jTkODXic6Huob0PSAkXhWLuGEN7Ug5lpjDtGF/T56ku3tNA=="],
 
-    "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@6.0.1", "", {}, "sha512-toZqdB27XPNgxVFgI9Tb+plJW+bYpppIKFObbFZCG31Vf5RC3e5xvRK1n7vxTTVGf3Z7qfHvFmTZ/GaawWpY5w=="],
+    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@6.0.2", "", {}, "sha512-ZtMKYw/1Ls+hGmccjoLraPvM+sYCSMZx5A57ULC6aQJ+ppp1QWZGbas/7rz6a9FOJb6f/FvQBf3rKf/N90eWxw=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

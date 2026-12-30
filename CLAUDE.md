@@ -17,17 +17,16 @@ Bun only: scripts run Astro on the Bun runtime (`bun --bun`), CI installs no Nod
 
 - `src/pages/`: routes. `src/layouts/Layout.astro` wraps every page (head, theme script, header, footer).
 - `src/content/blog/<slug>/index.md`: blog posts, schema in `src/content.config.ts`.
-- `src/lib/`: post helpers (sorting, dates, emoji-free titles) and the blog's railway lines.
+- `src/lib/`: post helpers (sorting, dates, emoji-free titles) and the blog's topics (`lines.ts`).
 - `src/data/`: journey and testimonial data. `src/styles/theme.css` holds the colour variables, `global.css` the rest.
 
 ## Conventions
 
-- The site is themed as an Indian railway station: `Board` is a platform sign, `Flap` is split-flap text, `Stop` is a stop on the About page's route. The purple gradient lives on the 404 page only (`.sidings`), as a joke. Keep labels people navigate by plain (Topic, All posts, In this post); the theme is in the look.
-- Colours come from CSS variables (`alpha`, `beta`, `gamma`, `delta`, `rule`, `accent`) defined per theme in `theme.css`. Station fittings (`sign`, `coal`, `chalk`, `ticket`, `line-*`, …) are fixed colours in the same file. Use the Tailwind tokens, not raw colours.
+- The look follows Basecamp's site: tinted paper (`paper-*` body classes, one per page), white `.sheet` cards, one blue for anything clickable, and a yellow `.marker` for the few words that matter, mostly in testimonials. No decoration beyond that. The purple gradient lives on the 404 page only (`.purple-gradient`), as a joke. Keep labels plain.
+- Colours come from CSS variables (`alpha`, `beta`, `gamma`, `delta`, `rule`, `sheet`, `accent`, `marker`, `code`) defined per theme in `theme.css`. `action` and `topic-*` are fixed colours in the same file. Use the Tailwind tokens, not raw colours.
 - Every post needs a `line` in its frontmatter (`Backend`, `Web`, `Rails` or `Craft`, from `src/lib/lines.ts`).
-- The Devanagari font in `src/assets/fonts/` only contains the letters of the name on the home page. Re-subset it if that text changes.
 - Theme follows the browser's `prefers-color-scheme`. The footer toggle is kept in `sessionStorage` (`theme-override`) with a 5 minute expiry, after which the browser setting wins again. A change to the browser setting clears it. Never use localStorage or cookies for it.
-- Code blocks are dark in both themes: one shiki theme in `astro.config.mjs`, background in `global.css`.
+- Code blocks follow the page theme: `github-light` and `github-dark`, set in `astro.config.mjs` and picked in `global.css`.
 
 ## Git
 

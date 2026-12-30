@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content';
-import Board from '../../components/Board.astro';
 import Layout from '../../layouts/Layout.astro';
 import { formatDate, getPosts, signTitle } from '../../lib/posts';
 
@@ -21,74 +20,60 @@ const sections = headings
 const hasContents = sections.length > 1;
 ---
 
-<Layout title={title} description={description ?? summary} image={cover?.src} type="article" published={date} tags={tags}>
-  <article>
-    <a href="/blog" class="link inline-block py-2.5 font-semibold">All posts</a>
+<Layout title={title} bodyClass="paper-sky" description={description ?? summary} image={cover?.src} type="article" published={date} tags={tags}>
+  <!-- Three cards with the same gaps: heading on top, then the contents list (if there is one) beside the article. -->
+  <article
+    class:list={[
+      'grid grid-cols-[minmax(0,1fr)] gap-4 md:gap-6',
+      hasContents && 'lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start',
+    ]}
+  >
+    <header class:list={['sheet min-w-0 p-5 sm:p-8 md:p-10', hasContents && 'lg:col-span-2']}>
+      <a href="/blog" class="link inline-block font-medium">All posts</a>
+      <h1 class="page-title mt-4 wrap-break-word">{signTitle(title)}</h1>
+      <p class="text-gamma mt-4">
+        <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>, {readingTime} min read
+      </p>
+    </header>
 
-    <div class="mt-2.5">
-      <Board>
-        <h1 class="text-[clamp(2.125rem,5.8vw,5.25rem)] leading-[1.02] font-extrabold text-balance wrap-break-word">
-          {signTitle(title)}
-        </h1>
-        <p class="mt-5 text-xl font-semibold">
-          <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>, {readingTime} min read
-        </p>
-      </Board>
-    </div>
+    {hasContents && (
+      <nav aria-label="In this post" class="sheet px-5 py-2 sm:px-8 lg:sticky lg:top-6 lg:col-start-1 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:p-6">
+        <details id="contents">
+          <summary class="cursor-pointer py-2 text-base font-semibold lg:mb-2 lg:py-0">In this post</summary>
+          <ol class="text-gamma text-[0.9375rem] leading-snug">
+            {sections.map(({ slug, text }) => (
+              <li>
+                <a href={`#${slug}`} class="row-link block py-1.5">
+                  <span class="row-title">{text}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </details>
+        {/* Closed on phones so the post starts early, open beside it on wide screens. Inline, so it never flashes. */}
+        <script is:inline>
+          {
+            const contents = document.getElementById('contents');
+            const wide = matchMedia('(min-width: 64rem)');
+            const sync = () => (contents.open = wide.matches);
+            sync();
+            wide.addEventListener('change', sync);
+          }
+        </script>
+      </nav>
+    )}
 
-    <div
-      class:list={[
-        'mt-12 grid gap-x-18 gap-y-10 md:mt-16',
-        hasContents && 'lg:grid-cols-[20rem_minmax(0,45rem)] lg:items-start',
-      ]}
-    >
-      {hasContents && (
-        <nav aria-label="In this post" class="lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto">
-          <details id="contents" class="max-lg:bg-beta rounded-md max-lg:px-5 max-lg:py-2">
-            <summary class="cursor-pointer py-2 text-[1.375rem] font-bold lg:mb-3 lg:py-0">In this post</summary>
-            <ol class="text-[1.0625rem] leading-[1.35]">
-              {sections.map(({ slug, text }) => (
-                <li class="group relative pl-8.5">
-                  <span
-                    aria-hidden="true"
-                    class="bg-line-backend absolute inset-y-0 left-[7px] w-1.5 group-first:top-5.5 group-last:bottom-auto group-last:h-5.5"
-                  />
-                  <span
-                    aria-hidden="true"
-                    class="border-line-backend absolute top-3 left-0 size-5 rounded-full border-5 bg-white"
-                  />
-                  <a href={`#${slug}`} class="row-link block py-2.5">
-                    <span class="row-title">{text}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </details>
-          {/* Closed on phones so the post starts early, open beside it on wide screens. Inline, so it never flashes. */}
-          <script is:inline>
-            {
-              const contents = document.getElementById('contents');
-              const wide = matchMedia('(min-width: 64rem)');
-              const sync = () => (contents.open = wide.matches);
-              sync();
-              wide.addEventListener('change', sync);
-            }
-          </script>
-        </nav>
-      )}
-
-      <div class="max-w-[45rem] min-w-0">
-        <div class="prose">
-          <Content />
-        </div>
-
-        <a href={`/blog/${next.id}`} class="panel row-link mt-14 block px-7 py-6">
-          <span class="text-ash block text-lg">Read next</span>
-          <span class="row-title text-sign mt-1 block text-[1.6875rem] leading-tight font-bold">
-            {signTitle(next.data.title)}
-          </span>
-        </a>
+    <div class:list={['min-w-0', hasContents && 'lg:col-start-2']}>
+      <div class="sheet prose p-5 sm:p-8 md:p-10">
+        <Content />
       </div>
+
+      <a href={`/blog/${next.id}`} class="sheet row-link mt-4 block p-5 sm:p-8 md:mt-6 md:px-10">
+        <span class="text-gamma block text-base">Read next</span>
+        <span class="row-title mt-1 block text-xl leading-snug font-semibold">
+          {signTitle(next.data.title)}
+        </span>
+      </a>
     </div>
   </article>
 </Layout>

@@ -18,7 +18,7 @@ const blog = defineCollection({
       /** Search and link-preview description, about 120–155 characters. Falls back to the summary. */
       description: z.string().optional(),
       tags: z.array(z.string()).default([]),
-      /** Which railway line the post runs on: its colour and filter on the blog page. */
+      /** The post's topic: its colour and filter on the blog page. */
       line: z.enum(lines),
       readingTime: z.number(),
       cover: image().optional(),

@@ -1,71 +1,84 @@
-/* Night service (dark) is the default; day service (light) overrides it. */
+/* Dark is the default; light overrides it. */
 :root {
-  --alpha: #0d131c;
-  --beta: #1a2330;
-  --gamma: #a7b0bb;
-  --delta: #eef1f4;
-  --rule: #2c3643;
-  --accent: #ffcb05;
-  --accent-hover: #ffe27a;
-  --hover: #ffcb05;
-  --panel-edge: #2c3643;
+  --alpha: #0b151b;
+  --beta: #1b2930;
+  --gamma: #a3adb3;
+  --delta: #e1e5e8;
+  --rule: #2a383f;
+  --sheet: #131f25;
+  --accent: #74b4f7;
+  --accent-hover: #a5cffa;
+  --marker: #4d3e14;
+  --marker-ink: #f5e9c4;
+  --code: #0b151b;
+  --code-button: #2a383f;
 }
 
 :root[data-theme='light'] {
-  --alpha: #f3f5f6;
-  --beta: #e4e9ed;
-  --gamma: #54575b;
-  --delta: #14130e;
-  --rule: #c9ced2;
-  --accent: #173f8a;
-  /* The route line's blue. Night keeps yellow: this is too dim on dark. */
-  --accent-hover: var(--color-line-backend);
-  --hover: var(--color-line-backend);
-  --panel-edge: transparent;
+  --alpha: #f5faf6;
+  --beta: #e9eeec;
+  --gamma: #5d676d;
+  --delta: #29353c;
+  --rule: #dfe3e4;
+  --sheet: #ffffff;
+  --accent: #1f6cc0;
+  --accent-hover: #174f8d;
+  --marker: #ffdc74;
+  --marker-ink: #29353c;
+  --code: #f3f6f8;
+  --code-button: #e1e6e9;
+}
+
+/* By day each page is printed on its own paper. The default is mint. */
+:root[data-theme='light'] {
+  .paper-peach {
+    --alpha: #fff9f5;
+  }
+
+  .paper-sky {
+    --alpha: #f5f9ff;
+  }
+
+  .paper-rose {
+    --alpha: #fff6f7;
+  }
 }
 
 /* The 404 page is the one place the purple gradient may live, in either theme. */
-.sidings {
+:root .purple-gradient {
   --delta: #ffffff;
   --gamma: #e9ddff;
-  --accent: #ffcb05;
-  --accent-hover: #ffe27a;
-  --hover: #ffcb05;
+  --accent: #ffffff;
+  --accent-hover: #ffdc74;
+  --rule: #ffffff40;
+  --marker: #ffdc74;
+  --marker-ink: #29353c;
   background: linear-gradient(135deg, #4c1d95, #7c3aed 55%, #a21caf);
 }
 
 @theme inline {
-  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
-  --font-devanagari: 'Sameer Devanagari', 'Anek Latin Variable', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --color-alpha: var(--alpha);
   --color-beta: var(--beta);
   --color-gamma: var(--gamma);
   --color-delta: var(--delta);
   --color-rule: var(--rule);
+  --color-sheet: var(--sheet);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-hover: var(--hover);
-  --color-panel-edge: var(--panel-edge);
+  --color-marker: var(--marker);
+  --color-marker-ink: var(--marker-ink);
+  --color-code: var(--code);
+  --color-code-button: var(--code-button);
 }
 
-/* Station fittings: painted signs, boards and tickets look the same day and night. */
+/* The same in both themes. */
 @theme {
-  --color-sign: #ffcb05;
-  --color-sign-pale: #ffe27a;
-  --color-sign-dot: #b88f00;
-  --color-coal: #14130e;
-  --color-coal-rule: #3a392f;
-  --color-flap: #2f2e25;
-  --color-chalk: #f3f5f6;
-  --color-ash: #c9c6b6;
-  --color-go: #7fe0a0;
-  --color-stop: #ff8a80;
-  --color-ticket: #c9ddf3;
-  --color-ticket-soft: #3b4a5e;
-  --color-ticket-tear: #6f8baa;
-  --color-line-backend: #2f62bf;
-  --color-line-web: #1f8a5b;
-  --color-line-rails: #d3322b;
-  --color-line-craft: #e07b00;
+  --color-action: #1f6cc0;
+  --color-action-hover: #174f8d;
+  --color-topic-backend: #2f7fd6;
+  --color-topic-web: #1f8a5b;
+  --color-topic-rails: #dd5942;
+  --color-topic-craft: #e08a00;
 }

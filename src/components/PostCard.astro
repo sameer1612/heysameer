@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { lineColor } from '../lib/lines';
+import { formatDate, signTitle } from '../lib/posts';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  /** Load the cover straight away, for cards near the top of the page. */
+  eager?: boolean;
+}
+
+const { post, eager = false } = Astro.props;
+const { id, data } = post;
+---
+
+<a href={`/blog/${id}`} class="sheet row-link flex h-full flex-col p-3">
+  {data.cover && (
+    <Image
+      src={data.cover}
+      alt=""
+      widths={[480, 960]}
+      sizes="(min-width: 1400px) 420px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+      loading={eager ? 'eager' : 'lazy'}
+      class="aspect-video w-full rounded-lg object-cover outline -outline-offset-1 outline-black/8"
+    />
+  )}
+  <span class="flex grow flex-col p-3 pt-5 md:p-4 md:pt-5">
+    <span class="text-gamma flex items-center gap-2 text-base">
+      <span aria-hidden="true" class:list={['size-2.5 rounded-full', lineColor[data.line]]} />
+      {data.line}
+    </span>
+    <span class="row-title mt-3 text-xl leading-snug font-semibold text-balance">{signTitle(data.title)}</span>
+    <span class="mt-2 mb-5 line-clamp-3 text-base leading-relaxed">{data.summary}</span>
+    <span class="text-gamma mt-auto text-base">
+      <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>, {data.readingTime} min read
+    </span>
+  </span>
+</a>
