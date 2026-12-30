@@ -25,6 +25,8 @@ There are no tests. If `bun run build` passes, the site is fine.
 
 ## Where things live
 
+How the site looks and why is in [`DESIGN.md`](DESIGN.md).
+
 | Path                               | What                                                  |
 | ---------------------------------- | ----------------------------------------------------- |
 | `src/pages/`                       | Routes, including `blog/[slug].astro` and the sitemap |
