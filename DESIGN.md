@@ -22,7 +22,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 
 - Inter for everything, JetBrains Mono for code. No serifs.
 - Headings are semibold with tight letter spacing, and page titles wrap into balanced lines.
-- Body text is 18px, and 20px in posts on wide screens. Code is 14px at regular weight, with italic comments.
+- Body text is 18px, posts included. Code is 14px at regular weight, with italic comments.
 - Text is left-aligned. Only image captions are centred.
 
 ## Layout
@@ -31,7 +31,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 - Content sits on white `.sheet` cards with a soft shadow and a faint edge. No heavy borders.
 - Post cards go three per row on desktop, two on tablets, one on phones. Always cards with covers, never a plain list.
 - A post is a set of cards with equal gaps: heading and cover on top, "In this post" beside the article, "Read next" below. On phones they stack and the contents list starts closed.
-- Posts without a contents list cap their text at 52rem. Code and images may use the full card.
+- Posts without a contents list cap their text at 47rem. Code and images may use the full card.
 - Testimonials are a two-column masonry.
 - Nothing scrolls sideways on a phone except code inside its own box.
 

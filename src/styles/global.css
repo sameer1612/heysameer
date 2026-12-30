@@ -98,12 +98,12 @@
 
   /* Article content (blog posts). */
   .prose {
-    @apply text-lg leading-[1.65] wrap-break-word lg:text-xl lg:leading-[1.65];
+    @apply text-lg leading-[1.65] wrap-break-word;
   }
 
   /* Without a contents list beside it the card is very wide, so text stops at a readable length. */
   .prose-wide > :is(p, ul, ol, blockquote):not(:has(img)) {
-    @apply max-w-[52rem];
+    @apply max-w-[47rem];
   }
 
   .prose > * + * {
