@@ -22,7 +22,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 
 - Inter for everything, JetBrains Mono for code. No serifs.
 - Headings are semibold with tight letter spacing, and page titles wrap into balanced lines.
-- Body text is 18px, posts included. Code is 14px at regular weight, with italic comments.
+- Body text is 18px, posts included, and 17px on phones. Page intros are one step bigger. Code is 14px at regular weight, with italic comments.
 - Text is left-aligned. Only image captions are centred.
 
 ## Layout

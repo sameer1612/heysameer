@@ -37,7 +37,7 @@
   }
 
   body {
-    @apply bg-alpha text-delta text-lg tracking-[-0.011em];
+    @apply bg-alpha text-delta text-[1.0625rem] leading-[1.55] tracking-[-0.011em] sm:text-lg sm:leading-[1.55];
   }
 
   ::selection {
@@ -98,7 +98,7 @@
 
   /* Article content (blog posts). */
   .prose {
-    @apply text-lg leading-[1.65] wrap-break-word;
+    @apply leading-[1.65] wrap-break-word;
   }
 
   /* Without a contents list beside it the card is very wide, so text stops at a readable length. */
