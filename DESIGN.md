@@ -17,7 +17,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 - **Marker:** yellow. Only for the few words that matter: the tagline, one phrase in each testimonial, and the 404 punchline. Not blue, because that reads as a link.
 - **Topics:** each blog topic has a fixed colour, shown only as a small dot.
 - **Purple gradient:** 404 page only. It's a joke, keep it there.
-- Text needs a contrast of at least 4.5:1 code included.
+- Text needs a contrast of at least 4.5:1, code included.
 
 ## Type
 
