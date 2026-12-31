@@ -18,7 +18,7 @@ Bun only: scripts run Astro on the Bun runtime (`bun --bun`), CI installs no Nod
 - `src/pages/`: routes. `src/layouts/Layout.astro` wraps every page (head, header, footer).
 - `src/content/blog/<slug>/index.md`: blog posts, images in the post's `assets/`, schema in `src/content.config.ts`.
 - `src/lib/`: post helpers (sorting, dates, emoji-free titles) and the blog's topics (`lines.ts`).
-- `old-site/`: all that hi-sameer.web.app still serves (Google's ownership file). Its other URLs redirect to heysameer.web.app, set in `firebase.json`. The Firebase project and the repo are still called `hi-sameer`.
+- `old-site/`: all that hi-sameer.web.app still serves (Google's ownership file). Its other URLs redirect to heysameer.web.app, set in `firebase.json`. The Firebase project is still called `hi-sameer`.
 - `src/data/`: journey and testimonial data. `src/styles/theme.css` holds the colour variables, `global.css` the rest.
 
 ## Conventions

@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "hi-sameer",
+      "name": "heysameer",
       "dependencies": {
         "@fontsource-variable/inter": "6.0.2",
         "@fontsource-variable/jetbrains-mono": "6.0.2",

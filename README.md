@@ -1,4 +1,4 @@
-# hi-sameer
+# heysameer
 
 My personal site and blog, live at **https://heysameer.web.app**.
 

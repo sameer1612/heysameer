@@ -95,7 +95,7 @@ _After: somebody opened the curtains_
 
 By the end, we had drifted a fair bit from Basecamp. They have a dark mode with a purple highlighter. I ended up dropping dark mode completely, because the soft colours only work with the lights on. The text is bigger, the covers are cartoons, and the bento posts are ours.
 
-So we did the obvious thing. We started with somebody else’s design file and ended by writing [our own](https://github.com/sameer1612/hi-sameer/blob/main/DESIGN.md). A small taste:
+So we did the obvious thing. We started with somebody else’s design file and ended by writing [our own](https://github.com/sameer1612/heysameer/blob/main/DESIGN.md). A small taste:
 
 ```md
 - **Blue means clickable.** Never use blue as decoration.
