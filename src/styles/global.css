@@ -57,7 +57,7 @@
   }
 
   .page-title {
-    @apply text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance;
+    @apply text-[clamp(1.75rem,9.5vw,2.25rem)] leading-[1.1] sm:text-[clamp(2.25rem,5vw,3.5rem)] font-semibold tracking-[-0.03em] text-balance;
   }
 
   .section-title {
