@@ -29,11 +29,8 @@
 @layer base {
   html {
     @apply bg-alpha text-delta font-sans leading-normal antialiased;
-    color-scheme: dark;
-  }
-
-  html[data-theme='light'] {
-    color-scheme: light;
+    /* Light only, even where the browser would darken pages by itself. */
+    color-scheme: only light;
   }
 
   body {
@@ -221,7 +218,7 @@
     }
   }
 
-  /* Shiki writes both palettes as variables. Light is picked here, dark below. */
+  /* Shiki writes its colours as variables, so the faint ones can be replaced here. */
   .prose .astro-code {
     background-color: var(--code);
     box-shadow: inset 0 0 0 1px var(--rule);
@@ -245,14 +242,5 @@
   .prose .astro-code span[style*='--shiki-light:#6A737D'] {
     color: #5f6871;
     font-style: italic;
-  }
-
-  [data-theme='dark'] .prose .astro-code,
-  [data-theme='dark'] .prose .astro-code span {
-    color: var(--shiki-dark);
-  }
-
-  [data-theme='dark'] .prose .astro-code span[style*='--shiki-dark:#6A737D'] {
-    color: #8b949e;
   }
 }

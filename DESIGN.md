@@ -10,13 +10,14 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 
 ## Colour
 
-- **Paper:** in light mode each page has its own near-white tint. Mint is the default (Home), peach is About, sky is the blog and its posts, rose is Contact. Dark mode uses one blue-black for every page.
+- **Light only.** The soft colours are the point, and they only work with the lights on.
+- **Paper:** each page has its own near-white tint. Mint is the default (Home), peach is About, sky is the blog and its posts, rose is Contact.
 - **Ink:** `delta` for text, `gamma` for quieter details such as dates. Never pure black.
 - **Blue means clickable.** `accent` for links, `action` for buttons and the selected filter. Never use blue as decoration.
-- **Marker:** yellow by day, dim gold by night. Only for the few words that matter: the tagline, one phrase in each testimonial, and the 404 punchline. Not blue, because that reads as a link.
+- **Marker:** yellow. Only for the few words that matter: the tagline, one phrase in each testimonial, and the 404 punchline. Not blue, because that reads as a link.
 - **Topics:** each blog topic has a fixed colour, shown only as a small dot.
 - **Purple gradient:** 404 page only. It's a joke, keep it there.
-- Text needs a contrast of at least 4.5:1 in both themes, code included.
+- Text needs a contrast of at least 4.5:1 code included.
 
 ## Type
 
@@ -44,7 +45,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 
 ## Code blocks
 
-`github-light` and `github-dark`, following the page theme. `global.css` strengthens the few colours that were too faint to read. Those are the only raw colours outside `theme.css`.
+`github-light` on a pale grey card. `global.css` strengthens the few colours that were too faint to read. Those are the only raw colours outside `theme.css`.
 
 ## Words
 
@@ -60,4 +61,5 @@ A quick fade between pages, switched off for people who ask for reduced motion. 
 
 - An Indian railway station theme: fun, but overwhelming.
 - A newspaper theme: another costume, and it clashed with the covers.
+- Dark mode: it worked, but it hid the paper tints and soft colours.
 - One background for every page, full-screen width, four cards per row, oversized post titles, and Victor Mono.

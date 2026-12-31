@@ -1,20 +1,5 @@
-/* Dark is the default; light overrides it. */
+/* The site is light only. */
 :root {
-  --alpha: #0b151b;
-  --beta: #1b2930;
-  --gamma: #a3adb3;
-  --delta: #e1e5e8;
-  --rule: #2a383f;
-  --sheet: #131f25;
-  --accent: #74b4f7;
-  --accent-hover: #a5cffa;
-  --marker: #4d3e14;
-  --marker-ink: #f5e9c4;
-  --code: #0b151b;
-  --code-button: #2a383f;
-}
-
-:root[data-theme='light'] {
   --alpha: #f5faf6;
   --beta: #e9eeec;
   --gamma: #5d676d;
@@ -29,8 +14,8 @@
   --code-button: #e1e6e9;
 }
 
-/* By day each page is printed on its own paper. The default is mint. */
-:root[data-theme='light'] {
+/* Each page is printed on its own paper. The default is mint. */
+:root {
   .paper-peach {
     --alpha: #fff9f5;
   }
@@ -44,7 +29,7 @@
   }
 }
 
-/* The 404 page is the one place the purple gradient may live, in either theme. */
+/* The 404 page is the one place the purple gradient may live. */
 :root .purple-gradient {
   --delta: #ffffff;
   --gamma: #e9ddff;
@@ -73,7 +58,7 @@
   --color-code-button: var(--code-button);
 }
 
-/* The same in both themes. */
+/* Fixed colours. */
 @theme {
   --color-action: #1f6cc0;
   --color-action-hover: #174f8d;

@@ -30,12 +30,12 @@ How the site looks and why is in [`DESIGN.md`](DESIGN.md).
 | Path                               | What                                                  |
 | ---------------------------------- | ----------------------------------------------------- |
 | `src/pages/`                       | Routes, including `blog/[slug].astro` and the sitemap |
-| `src/layouts/Layout.astro`         | Wraps every page: head, theme script, header, footer  |
+| `src/layouts/Layout.astro`         | Wraps every page: head, header, footer                |
 | `src/content/blog/<slug>/index.md` | One folder per post, images in `assets/`              |
 | `src/content.config.ts`            | Blog frontmatter schema                               |
 | `src/lib/`                         | Post helpers and the blog's topics                    |
 | `src/data/`                        | Career journey and testimonials for the About page    |
-| `src/styles/theme.css`             | Colour variables for the light and dark themes        |
+| `src/styles/theme.css`             | Colour variables                                      |
 | `src/styles/global.css`            | Everything else, including article text               |
 | `public/`                          | Favicon, images, résumé, `robots.txt`                 |
 
@@ -58,10 +58,6 @@ originalUrl: 'https://...' # optional, for posts first published elsewhere
 ```
 
 Only `title`, `date`, `summary`, `line` and `readingTime` are required. Posts are hand-written, so `bun fmt` leaves them alone.
-
-## Theme
-
-Light and dark follow your browser's `prefers-color-scheme`. The toggle in the footer overrides it for 5 minutes (kept in `sessionStorage`), then the browser setting wins again.
 
 ## Deploying
 

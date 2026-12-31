@@ -8,8 +8,8 @@ export default defineConfig({
   site: 'https://hi-sameer.web.app',
   markdown: {
     shikiConfig: {
-      // Both palettes are written out as CSS variables; global.css picks the one for the page's theme.
-      themes: { light: 'github-light', dark: 'github-dark' },
+      // Written out as CSS variables, so global.css can strengthen the faint colours.
+      themes: { light: 'github-light' },
       defaultColor: false,
     },
   },

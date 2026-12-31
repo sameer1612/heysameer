@@ -36,25 +36,6 @@ const fullTitle = !title ? 'Sameer Kumar · Senior Lead of Engineering' : suffix
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
-    <script is:inline>
-      const query = matchMedia('(prefers-color-scheme: light)');
-      const browserTheme = () => (query.matches ? 'light' : 'dark');
-      // A manual toggle is kept in sessionStorage for 5 minutes, then the browser setting wins again.
-      const override = () => {
-        try {
-          const { theme, expires } = JSON.parse(sessionStorage.getItem('theme-override'));
-          if (Date.now() < expires) return theme;
-          sessionStorage.removeItem('theme-override');
-        } catch {}
-      };
-      document.documentElement.dataset.theme = override() ?? browserTheme();
-      query.addEventListener('change', () => {
-        try {
-          sessionStorage.removeItem('theme-override');
-        } catch {}
-        document.documentElement.dataset.theme = browserTheme();
-      });
-    </script>
     <Seo
       title={fullTitle}
       headline={title}

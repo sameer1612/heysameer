@@ -93,7 +93,7 @@ All fixed. The old covers got some love too: 20 out of 31 were the wrong shape, 
 ![The new home page: pale mint background, a cartoon avatar, "Sameer Kumar, quietly engineering." with the last two words highlighted in yellow, and post cards peeking in at the bottom](./assets/after.webp)
 _After: somebody opened the curtains_
 
-By the end, we had drifted a fair bit from Basecamp. Their dark mode highlighter turns purple, mine is a dim gold. The text is bigger, the covers are cartoons, and the bento posts are ours.
+By the end, we had drifted a fair bit from Basecamp. They have a dark mode with a purple highlighter. I ended up dropping dark mode completely, because the soft colours only work with the lights on. The text is bigger, the covers are cartoons, and the bento posts are ours.
 
 So we did the obvious thing. We started with somebody else’s design file and ended by writing [our own](https://github.com/sameer1612/hi-sameer/blob/main/DESIGN.md). A small taste:
 

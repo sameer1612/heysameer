@@ -15,7 +15,7 @@ Bun only: scripts run Astro on the Bun runtime (`bun --bun`), CI installs no Nod
 
 ## Layout
 
-- `src/pages/`: routes. `src/layouts/Layout.astro` wraps every page (head, theme script, header, footer).
+- `src/pages/`: routes. `src/layouts/Layout.astro` wraps every page (head, header, footer).
 - `src/content/blog/<slug>/index.md`: blog posts, images in the post's `assets/`, schema in `src/content.config.ts`.
 - `src/lib/`: post helpers (sorting, dates, emoji-free titles) and the blog's topics (`lines.ts`).
 - `src/data/`: journey and testimonial data. `src/styles/theme.css` holds the colour variables, `global.css` the rest.
@@ -23,10 +23,10 @@ Bun only: scripts run Astro on the Bun runtime (`bun --bun`), CI installs no Nod
 ## Conventions
 
 - Read `DESIGN.md` before changing how anything looks, or writing copy or covers. Update it when a design decision changes.
-- Colours come from CSS variables (`alpha`, `beta`, `gamma`, `delta`, `rule`, `sheet`, `accent`, `marker`, `code` and their variants) defined per theme in `theme.css`. `action` and `topic-*` are fixed colours in the same file. Use the Tailwind tokens, not raw colours. The one exception is the code colour overrides in `global.css`.
+- Colours come from CSS variables (`alpha`, `beta`, `gamma`, `delta`, `rule`, `sheet`, `accent`, `marker`, `code` and their variants) defined in `theme.css`. `action` and `topic-*` are fixed colours in the same file. Use the Tailwind tokens, not raw colours. The one exception is the code colour overrides in `global.css`.
 - Every post needs a `line` in its frontmatter (`Backend`, `Web`, `Rails` or `Craft`, from `src/lib/lines.ts`).
-- Theme follows the browser's `prefers-color-scheme`. The footer toggle is kept in `sessionStorage` (`theme-override`) with a 5 minute expiry, after which the browser setting wins again. A change to the browser setting clears it. Never use localStorage or cookies for it.
-- Code block themes are set in `astro.config.mjs` and picked in `global.css`.
+- Light only. There is no dark mode, theme script or toggle, by choice.
+- The code theme is set in `astro.config.mjs`, its colours are applied in `global.css`.
 
 ## Git
 
