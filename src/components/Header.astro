@@ -3,27 +3,28 @@ const routes = [
   { path: '/about', name: 'About' },
   { path: '/blog', name: 'Blog' },
   { path: '/contact', name: 'Contact' },
-  { path: '/resume.pdf', name: 'Resume' },
+  // Left out on phones to keep the header on one row; Contact links to it too.
+  { path: '/resume.pdf', name: 'Resume', wideOnly: true },
 ];
 
 const current = Astro.url.pathname.replace(/\/$/, '');
 ---
 
-<header class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-5">
+<header class="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-4 sm:py-5">
   <a href="/" class="hover:text-accent py-2.5 text-lg font-semibold">Sameer Kumar</a>
 
-  <nav aria-label="Main" class="-mx-2.5">
-    <ul class="flex gap-1 text-base font-medium sm:gap-2">
-      {routes.map(({ path, name }) => {
+  <nav aria-label="Main" class="-mx-2 sm:-mx-2.5">
+    <ul class="flex text-base font-medium sm:gap-2">
+      {routes.map(({ path, name, wideOnly }) => {
         const exact = current === path;
         const active = exact || current.startsWith(`${path}/`);
         return (
-          <li>
+          <li class:list={[wideOnly && 'hidden sm:block']}>
             <a
               href={path}
               aria-current={exact ? 'page' : active ? 'true' : undefined}
               class:list={[
-                'inline-block px-2.5 py-[0.6875rem]',
+                'inline-block px-2 py-[0.6875rem] sm:px-2.5',
                 active ? 'underline decoration-2 underline-offset-[0.35em]' : 'hover:text-accent',
               ]}
             >

@@ -34,6 +34,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 - A post is a set of cards with equal gaps: heading and cover on top, "In this post" beside the article, "Read next" below. On phones they stack and the contents list starts closed.
 - Posts without a contents list cap their text at 47rem. Code and images may use the full card.
 - Testimonials are a two-column masonry.
+- On phones the header stays on one row (Resume is left to the Contact page), and the About photo is a small circle beside the heading.
 - Nothing scrolls sideways on a phone except code inside its own box.
 
 ## Covers
