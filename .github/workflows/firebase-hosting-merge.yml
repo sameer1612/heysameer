@@ -21,3 +21,12 @@ jobs:
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_HI_SAMEER }}'
           channelId: live
           projectId: hi-sameer
+          target: site
+      # hi-sameer.web.app only forwards to the new address. It runs last, so a failed deploy above leaves it alone.
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: '${{ secrets.GITHUB_TOKEN }}'
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_HI_SAMEER }}'
+          channelId: live
+          projectId: hi-sameer
+          target: old-site

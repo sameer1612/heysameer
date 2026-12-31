@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hi-sameer.web.app/sitemap.xml
+Sitemap: https://heysameer.web.app/sitemap.xml

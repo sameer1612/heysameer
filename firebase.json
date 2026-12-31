@@ -1,8 +1,23 @@
 {
-  "hosting": {
-    "public": "dist",
-    "cleanUrls": true,
-    "trailingSlash": false,
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
-  }
+  "hosting": [
+    {
+      "target": "site",
+      "public": "dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+    },
+    {
+      "target": "old-site",
+      "public": "old-site",
+      "redirects": [
+        { "source": "/", "destination": "https://heysameer.web.app/", "type": 301 },
+        {
+          "regex": "^/(?P<path>[^g].*|g[^o].*|go[^o].*)$",
+          "destination": "https://heysameer.web.app/:path",
+          "type": 301
+        }
+      ]
+    }
+  ]
 }

@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://hi-sameer.web.app',
+  site: 'https://heysameer.web.app',
   markdown: {
     shikiConfig: {
       // Written out as CSS variables, so global.css can strengthen the faint colours.

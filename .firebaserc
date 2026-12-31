@@ -1,5 +1,13 @@
 {
   "projects": {
     "default": "hi-sameer"
+  },
+  "targets": {
+    "hi-sameer": {
+      "hosting": {
+        "site": ["heysameer"],
+        "old-site": ["hi-sameer"]
+      }
+    }
   }
 }

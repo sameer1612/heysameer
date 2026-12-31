@@ -1,6 +1,6 @@
 # hi-sameer
 
-My personal site and blog, live at **https://hi-sameer.web.app**.
+My personal site and blog, live at **https://heysameer.web.app**.
 
 Plain paper, short sentences and a yellow marker, after Basecamp's site: Home, About, Contact, and a blog with posts going back to 2021, some of them originally published on Medium and dev.to and now living here as the canonical copy.
 
@@ -38,6 +38,7 @@ How the site looks and why is in [`DESIGN.md`](DESIGN.md).
 | `src/styles/theme.css`             | Colour variables                                      |
 | `src/styles/global.css`            | Everything else, including article text               |
 | `public/`                          | Favicon, images, résumé, `robots.txt`                 |
+| `old-site/`                        | Google check file for the old address (see Deploying) |
 
 ## Writing a post
 
@@ -65,6 +66,8 @@ GitHub Actions builds and deploys to Firebase Hosting:
 
 - every push to `main` goes live
 - every pull request gets a preview channel
+
+The Firebase project has two sites: `heysameer` serves the site, and `hi-sameer`, the old address, forwards every page to it.
 
 ## License
 
