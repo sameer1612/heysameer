@@ -82,9 +82,24 @@ const roles = journeyList.flatMap(company => company.roles.map(role => ({ compan
 
   <section aria-labelledby="feedback" class="mt-20 md:mt-28">
     <h2 id="feedback" class="section-title mb-6">What colleagues say</h2>
-    <!-- Four cards of one size. Opening a "Read more" lets its row grow on its own. -->
-    <div class="grid gap-6 md:auto-rows-fr md:grid-cols-2 md:has-[details[open]]:auto-rows-auto">
-      {featured.map(testimonial => <TestimonialCard testimonial={testimonial} />)}
+    <!-- Four cards of one size, in two separate columns. Opening a "Read more" grows that card alone: the script
+         notes the shared height first, and the others keep it. -->
+    <div
+      id="featured-feedback"
+      class="group/cards flex flex-col gap-6 md:grid md:grid-cols-2 md:has-[details[open]]:items-start"
+    >
+      {[0, 1].map(side => (
+        <div class="contents md:grid md:auto-rows-fr md:gap-6 md:group-has-[details[open]]/cards:auto-rows-auto">
+          {featured.map((testimonial, order) => order % 2 === side && (
+            <div
+              style={`order: ${order}`}
+              class="grid md:group-has-[details[open]]/cards:min-h-(--card-height)"
+            >
+              <TestimonialCard testimonial={testimonial} />
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
     <!-- On phones the columns dissolve into one list, and the order puts the cards back in sequence. -->
     <div id="other-feedback" hidden class="mt-6 flex flex-col gap-6 md:flex-row md:items-start">
@@ -112,5 +127,20 @@ const roles = journeyList.flatMap(company => company.roles.map(role => ({ compan
     const open = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', String(open));
     if (others) others.hidden = !open;
+  });
+
+  const cards = document.getElementById('featured-feedback');
+  // A click lands before the card opens, while all four are still the same height.
+  cards?.addEventListener('click', event => {
+    const opening = (event.target as Element).closest('summary');
+    if (!opening || cards.querySelector('details[open]')) return;
+    cards.style.setProperty('--card-height', `${cards.querySelector('figure')?.offsetHeight}px`);
+  });
+  // The noted height is only right for the width it was measured at.
+  let width = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    cards?.style.removeProperty('--card-height');
   });
 </script>
