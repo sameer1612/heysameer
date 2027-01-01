@@ -109,6 +109,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     author: 'JP Mohapatra',
+    featured: true,
     designation: 'System Analyst, Cybage Software',
     profile: 'https://www.linkedin.com/in/jp-mohapatra/',
     relationship: 'Worked with Sameer on the same team',

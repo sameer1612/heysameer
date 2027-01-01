@@ -8,10 +8,10 @@ import { foldTestimonial } from '../lib/testimonials';
 const featured = testimonials.filter(t => t.featured);
 const others = testimonials.filter(t => !t.featured);
 
-// Masonry: each card joins the shorter column, featured ones first. Heights are guessed from the text length,
+// The rest are a masonry: each card joins the shorter column. Heights are guessed from the text length,
 // plus about 260 characters' worth for the name and padding, and 60 for a "Read more".
 const columns = [0, 1].map(() => ({ height: 0, cards: [] as { testimonial: Testimonial; order: number }[] }));
-for (const [order, testimonial] of [...featured, ...others].entries()) {
+for (const [order, testimonial] of others.entries()) {
   const column = columns[0].height <= columns[1].height ? columns[0] : columns[1];
   column.cards.push({ testimonial, order });
   const { shown, folded } = foldTestimonial(testimonial);
@@ -82,19 +82,23 @@ const roles = journeyList.flatMap(company => company.roles.map(role => ({ compan
 
   <section aria-labelledby="feedback" class="mt-20 md:mt-28">
     <h2 id="feedback" class="section-title mb-6">What colleagues say</h2>
+    <!-- Four cards of one size. Opening a "Read more" lets its row grow on its own. -->
+    <div class="grid gap-6 md:auto-rows-fr md:grid-cols-2 md:has-[details[open]]:auto-rows-auto">
+      {featured.map(testimonial => <TestimonialCard testimonial={testimonial} />)}
+    </div>
     <!-- On phones the columns dissolve into one list, and the order puts the cards back in sequence. -->
-    <div class="flex flex-col gap-6 md:flex-row md:items-start">
+    <div id="other-feedback" hidden class="mt-6 flex flex-col gap-6 md:flex-row md:items-start">
       {columns.map(({ cards }) => (
         <div class="contents md:flex md:min-w-0 md:flex-1 md:flex-col md:gap-6">
           {cards.map(({ testimonial, order }) => (
-            <div style={`order: ${order}`} hidden={!testimonial.featured} data-more={!testimonial.featured || undefined}>
+            <div style={`order: ${order}`}>
               <TestimonialCard testimonial={testimonial} />
             </div>
           ))}
         </div>
       ))}
     </div>
-    <button id="more-feedback" type="button" aria-expanded="false" class="group btn mt-8">
+    <button id="more-feedback" type="button" aria-expanded="false" aria-controls="other-feedback" class="group btn mt-8">
       <span class="group-aria-expanded:hidden">Read {others.length} more</span>
       <span class="hidden group-aria-expanded:inline">Show fewer</span>
     </button>
@@ -103,9 +107,10 @@ const roles = journeyList.flatMap(company => company.roles.map(role => ({ compan
 
 <script>
   const button = document.getElementById('more-feedback');
+  const others = document.getElementById('other-feedback');
   button?.addEventListener('click', () => {
     const open = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', String(open));
-    for (const card of document.querySelectorAll<HTMLElement>('[data-more]')) card.hidden = !open;
+    if (others) others.hidden = !open;
   });
 </script>
