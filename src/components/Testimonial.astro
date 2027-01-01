@@ -1,5 +1,6 @@
 ---
 import { formatDate } from '../lib/posts';
+import { foldTestimonial } from '../lib/testimonials';
 import type { Testimonial } from '../data/testimonials';
 
 interface Props {
@@ -9,7 +10,8 @@ interface Props {
 const { testimonial: t } = Astro.props;
 const monthYear = formatDate(new Date(t.date)).replace(/^\d+ /, '');
 // Split each paragraph around the highlighted words, if they're in it.
-const paragraphs = t.content.map(text => {
+const { shown, folded } = foldTestimonial(t);
+const paragraphs = shown.map(text => {
   const at = text.indexOf(t.highlight);
   if (at < 0) return { before: text, marked: '', after: '' };
   return { before: text.slice(0, at), marked: t.highlight, after: text.slice(at + t.highlight.length) };
@@ -21,6 +23,18 @@ const paragraphs = t.content.map(text => {
     {paragraphs.map(({ before, marked, after }) => (
       <p>{before}{marked && <mark class="marker">{marked}</mark>}{after}</p>
     ))}
+    {folded.length > 0 && (
+      <details class="group flex flex-col">
+        {/* Sits below the text it opens, so "Show less" ends up at the end. */}
+        <summary class="link order-last w-fit cursor-pointer list-none py-1 text-base font-medium [&::-webkit-details-marker]:hidden">
+          <span class="group-open:hidden">Read more</span>
+          <span class="hidden group-open:inline">Show less</span>
+        </summary>
+        <div class="space-y-3 pb-2">
+          {folded.map(text => <p>{text}</p>)}
+        </div>
+      </details>
+    )}
   </blockquote>
   <figcaption class="text-gamma mt-5 text-[0.9375rem] leading-snug">
     <a href={t.profile} target="_blank" rel="noopener noreferrer" class="link font-semibold">{t.author}</a>

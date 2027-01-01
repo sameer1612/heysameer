@@ -3,17 +3,19 @@ import TestimonialCard from '../components/Testimonial.astro';
 import Layout from '../layouts/Layout.astro';
 import { journeyList } from '../data/journey';
 import { testimonials, type Testimonial } from '../data/testimonials';
+import { foldTestimonial } from '../lib/testimonials';
 
 const featured = testimonials.filter(t => t.featured);
 const others = testimonials.filter(t => !t.featured);
 
 // Masonry: each card joins the shorter column, featured ones first. Heights are guessed from the text length,
-// plus about 260 characters' worth for the name and padding.
+// plus about 260 characters' worth for the name and padding, and 60 for a "Read more".
 const columns = [0, 1].map(() => ({ height: 0, cards: [] as { testimonial: Testimonial; order: number }[] }));
 for (const [order, testimonial] of [...featured, ...others].entries()) {
   const column = columns[0].height <= columns[1].height ? columns[0] : columns[1];
   column.cards.push({ testimonial, order });
-  column.height += testimonial.content.join('').length + 260;
+  const { shown, folded } = foldTestimonial(testimonial);
+  column.height += shown.join('').length + (folded.length ? 60 : 0) + 260;
 }
 
 // Newest first.
