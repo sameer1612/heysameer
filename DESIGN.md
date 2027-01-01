@@ -11,7 +11,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 ## Colour
 
 - **Light only.** The soft colours are the point, and they only work with the lights on.
-- **Paper:** each page has its own near-white tint. Mint is the default (Home), peach is About, sky is the blog and its posts, rose is Contact.
+- **Paper:** each page has its own near-white tint. Mint is the default (Home), peach is About, lilac is Projects, sky is the blog and its posts, rose is Contact.
 - **Ink:** `delta` for text, `gamma` for quieter details such as dates. Never pure black.
 - **Blue means clickable.** `accent` for links, `action` for buttons and the selected filter. Never use blue as decoration.
 - **Marker:** yellow. Only for the few words that matter: the tagline, one phrase in each testimonial, and the 404 punchline. Not blue, because that reads as a link.
@@ -33,8 +33,9 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 - Post cards go three per row on desktop, two on tablets, one on phones. Always cards with covers, never a plain list.
 - A post is a set of cards with equal gaps: heading and cover on top, "In this post" beside the article, "Read next" below. On phones they stack and the contents list starts closed.
 - Posts without a contents list cap their text at 47rem. Code and images may use the full card.
+- Projects use the same cards: one big one on top, then three per row. Their text lives in `src/data/projects.ts`.
 - Testimonials are a two-column masonry.
-- On phones the header stays on one row (Resume is left to the Contact page), and the About photo is a small circle beside the heading.
+- On phones the header stays on one row (just “Sameer”, and Resume is left to the Contact page), and the About photo is a small circle beside the heading.
 - Nothing scrolls sideways on a phone except code inside its own box.
 
 ## Covers
@@ -42,6 +43,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 - 16:9, ideally 1600x900, saved as `assets/cover.webp` in the post's folder. Keep important things away from the edges.
 - New ones are flat cartoons: thick dark outlines, a soft sky, hills, a short hand-lettered title with one word in red.
 - They show on the cards, beside the post's title and in link previews, so don't repeat one in the post's text.
+- Project pictures are 16:9 too, in `src/assets/projects`: a cartoon, or a screenshot in a cartoon window.
 - Other pages share `public/images/share.png` (1200x630) as their link preview.
 
 ## Code blocks

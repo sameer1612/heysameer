@@ -34,7 +34,7 @@ How the site looks and why is in [`DESIGN.md`](DESIGN.md).
 | `src/content/blog/<slug>/index.md` | One folder per post, images in `assets/`              |
 | `src/content.config.ts`            | Blog frontmatter schema                               |
 | `src/lib/`                         | Post helpers and the blog's topics                    |
-| `src/data/`                        | Career journey and testimonials for the About page    |
+| `src/data/`                        | Career journey, testimonials and projects             |
 | `src/styles/theme.css`             | Colour variables                                      |
 | `src/styles/global.css`            | Everything else, including article text               |
 | `public/`                          | Favicon, images, résumé, `robots.txt`                 |

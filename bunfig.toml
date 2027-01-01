@@ -12,4 +12,5 @@ ignorePatterns = [
   "src/content",
   # Search console verification file, must stay byte-for-byte
   "public/google*.html",
+  "old-site/google*.html",
 ]
