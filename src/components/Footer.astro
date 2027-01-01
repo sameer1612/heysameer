@@ -1,3 +1,21 @@
+---
+const links = [
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/sameerkumar1612/' },
+  { name: 'GitHub', url: 'https://github.com/sameer1612' },
+];
+---
+
 <footer class="wrap">
-  <p class="border-rule text-gamma border-t py-8 text-base">That’s all. Thanks for reading.</p>
+  <div class="border-rule flex flex-wrap items-center justify-between gap-x-10 gap-y-2 border-t py-6 text-base">
+    <p class="text-gamma">That’s all. Thanks for reading.</p>
+    <ul class="flex gap-x-6">
+      {links.map(({ name, url }) => (
+        <li>
+          <a href={url} target="_blank" rel="noopener noreferrer" class="link inline-block py-2.5 font-medium">
+            {name}<span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </footer>
