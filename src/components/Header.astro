@@ -1,7 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import avatar from '../assets/avatar-yellow.webp';
-
 const routes = [
   { path: '/about', name: 'About' },
   { path: '/projects', name: 'Projects' },
@@ -11,35 +8,49 @@ const routes = [
 ];
 
 const current = Astro.url.pathname.replace(/\/$/, '');
+const links = routes.map(({ path, name }) => {
+  const exact = current === path;
+  const active = exact || current.startsWith(`${path}/`);
+  return { path, name, active, ariaCurrent: exact ? ('page' as const) : active ? ('true' as const) : undefined };
+});
+const underline = 'underline decoration-2 underline-offset-[0.35em]';
 ---
 
-<header class="wrap flex items-center justify-between gap-x-1 py-4 sm:py-5">
-  <a href="/" class="hover:text-accent py-1.5 text-lg font-semibold sm:py-2.5">
-    {/* On phones a small face stands in for the name, so the whole menu fits on one row. */}
-    <Image src={avatar} alt="" widths={[28, 56, 84]} sizes="28px" loading="eager" class="size-7 rounded-full sm:hidden" />
-    <span class="sr-only sm:not-sr-only">Sameer Kumar</span>
-  </a>
+<header class="wrap flex items-center justify-between gap-x-4 py-4 sm:py-5">
+  <a href="/" class="hover:text-accent py-2.5 text-lg font-semibold">Sameer Kumar</a>
 
-  <nav aria-label="Main" class="-mx-[0.36em] text-[clamp(0.625rem,3.75vw,0.9375rem)] font-medium sm:-mx-2.5 sm:text-base">
-    <ul class="flex sm:gap-2">
-      {routes.map(({ path, name }) => {
-        const exact = current === path;
-        const active = exact || current.startsWith(`${path}/`);
-        return (
-          <li>
-            <a
-              href={path}
-              aria-current={exact ? 'page' : active ? 'true' : undefined}
-              class:list={[
-                'inline-block px-[0.36em] py-[0.6875rem] sm:px-2.5',
-                active ? 'underline decoration-2 underline-offset-[0.35em]' : 'hover:text-accent',
-              ]}
-            >
-              {name}
-            </a>
-          </li>
-        );
-      })}
+  <nav aria-label="Main" class="-mx-2.5 hidden sm:block">
+    <ul class="flex gap-2 text-base font-medium">
+      {links.map(({ path, name, active, ariaCurrent }) => (
+        <li>
+          <a
+            href={path}
+            aria-current={ariaCurrent}
+            class:list={['inline-block px-2.5 py-[0.6875rem]', active ? underline : 'hover:text-accent']}
+          >
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  {/* Phones: five links don't fit comfortably in a row. The browser handles opening, Esc and taps outside. */}
+  <button type="button" popovertarget="menu" class="-mr-3 min-h-11 cursor-pointer px-3 font-medium sm:hidden">Menu</button>
+  <nav
+    id="menu"
+    popover
+    aria-label="Main"
+    class="sheet text-delta absolute inset-x-5 top-[4.25rem] bottom-auto m-0 w-auto px-6 py-2 sm:hidden"
+  >
+    <ul class="divide-rule divide-y text-lg font-medium">
+      {links.map(({ path, name, active, ariaCurrent }) => (
+        <li>
+          <a href={path} aria-current={ariaCurrent} class="block py-3.5">
+            <span class:list={[active && underline]}>{name}</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 </header>

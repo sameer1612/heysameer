@@ -35,7 +35,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 - Posts without a contents list cap their text at 47rem. Code and images may use the full card.
 - Projects use the same cards: one big one on top, then the rest from A to Z, three per row. Their text lives in `src/data/projects.ts`.
 - Testimonials are a two-column masonry.
-- On phones the header stays on one row (a small cartoon face stands in for the name), and the About photo is a small circle beside the heading.
+- On phones the header is just the name and a Menu button that opens the links in a card, and the About photo is a small circle beside the heading.
 - Nothing scrolls sideways on a phone except code inside its own box.
 
 ## Covers
