@@ -1,7 +1,7 @@
 import type { Testimonial } from '../data/testimonials';
 
 /** Fold only when it hides at least this many characters. Less isn't worth a click. */
-const WORTH_FOLDING = 250;
+const WORTH_FOLDING = 180;
 
 /** Splits a long testimonial after the sentence with the highlight, so the best part always shows. */
 export function foldTestimonial({ content, highlight }: Testimonial): { shown: string[]; folded: string[] } {
