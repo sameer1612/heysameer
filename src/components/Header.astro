@@ -13,15 +13,15 @@ const routes = [
 const current = Astro.url.pathname.replace(/\/$/, '');
 ---
 
-<header class="wrap flex flex-wrap items-center justify-between gap-x-1 gap-y-1 py-4 sm:py-5">
+<header class="wrap flex items-center justify-between gap-x-1 py-4 sm:py-5">
   <a href="/" class="hover:text-accent py-1.5 text-lg font-semibold sm:py-2.5">
     {/* On phones a small face stands in for the name, so the whole menu fits on one row. */}
     <Image src={avatar} alt="" widths={[28, 56, 84]} sizes="28px" loading="eager" class="size-7 rounded-full sm:hidden" />
     <span class="sr-only sm:not-sr-only">Sameer Kumar</span>
   </a>
 
-  <nav aria-label="Main" class="-mx-1 min-[23.4rem]:-mx-1.5 sm:-mx-2.5">
-    <ul class="flex text-[0.8125rem] font-medium min-[21.5rem]:text-sm min-[23.4rem]:text-[0.9375rem] sm:text-base sm:gap-2">
+  <nav aria-label="Main" class="-mx-[0.36em] text-[clamp(0.625rem,3.75vw,0.9375rem)] font-medium sm:-mx-2.5 sm:text-base">
+    <ul class="flex sm:gap-2">
       {routes.map(({ path, name }) => {
         const exact = current === path;
         const active = exact || current.startsWith(`${path}/`);
@@ -31,7 +31,7 @@ const current = Astro.url.pathname.replace(/\/$/, '');
               href={path}
               aria-current={exact ? 'page' : active ? 'true' : undefined}
               class:list={[
-                'inline-block px-1 py-[0.6875rem] min-[23.4rem]:px-1.5 sm:px-2.5',
+                'inline-block px-[0.36em] py-[0.6875rem] sm:px-2.5',
                 active ? 'underline decoration-2 underline-offset-[0.35em]' : 'hover:text-accent',
               ]}
             >
