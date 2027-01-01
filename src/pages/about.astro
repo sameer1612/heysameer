@@ -41,23 +41,17 @@ const roles = journeyList.flatMap(company => company.roles.map(role => ({ compan
         maintainable solutions.
       </p>
       <p>
-        Most of my work revolves around architecture, performance, platform design, and solving problems that sit
-        somewhere between engineering and product thinking. I like understanding how things work under the hood,
-        simplifying complexity, and occasionally experimenting with ideas that probably shouldn’t work as well as they
-        do.
+        I like knowing how things work under the hood, and trying ideas that probably shouldn’t work as well as they do.
       </p>
-      <p>
-        Outside work, I spend time exploring tech rabbit holes, teaching, tinkering with new ideas, and over-optimizing
-        things that were already fast enough.
-      </p>
+      <p>Outside work: tech rabbit holes, teaching, and over-optimizing things that were already fast enough.</p>
     </div>
   </div>
 
   <section aria-labelledby="journey" class="mt-20 md:mt-28">
-    <h2 id="journey" class="section-title">Where I’ve worked</h2>
-    <ol class="divide-rule divide-y">
+    <h2 id="journey" class="section-title mb-6">Where I’ve worked</h2>
+    <ol class="space-y-4 md:space-y-6">
       {roles.map(({ company, position, period, summary, points, stack }) => (
-        <li class="grid gap-x-12 gap-y-3 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+        <li class="sheet grid gap-x-12 gap-y-3 p-6 md:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
           <div>
             <h3 class="text-xl leading-snug font-semibold">{company}</h3>
             <p class="mt-1">{position}</p>
@@ -76,7 +70,7 @@ const roles = journeyList.flatMap(company => company.roles.map(role => ({ compan
           </div>
         </li>
       ))}
-      <li class="py-8">
+      <li class="sheet p-6 md:p-8">
         <h3 class="text-xl leading-snug font-semibold">Silicon Institute of Technology</h3>
         <p class="mt-1">B.Tech, Computer Science and Engineering</p>
         <p class="text-gamma mt-0.5 text-base">2015 – 2019</p>

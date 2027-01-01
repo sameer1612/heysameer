@@ -34,6 +34,7 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 - A post is a set of cards with equal gaps: heading and cover on top, "In this post" beside the article, "Read next" below. On phones they stack and the contents list starts closed.
 - Posts without a contents list cap their text at 47rem. Code and images may use the full card.
 - Projects use the same cards: one big one on top, then the rest from A to Z, three per row. Their text lives in `src/data/projects.ts`.
+- Each job on About is its own card, one per row.
 - Testimonials are a two-column masonry.
 - On phones the header is just the name and a Menu button that opens the links in a card (Home repeats them under its button, so nothing stays hidden), and the About photo is a small circle beside the heading.
 - Nothing scrolls sideways on a phone except code inside its own box.
