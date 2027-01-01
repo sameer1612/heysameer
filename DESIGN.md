@@ -33,9 +33,9 @@ The starting point was a [third-party analysis of Basecamp's site](https://githu
 - Post cards go three per row on desktop, two on tablets, one on phones. Always cards with covers, never a plain list.
 - A post is a set of cards with equal gaps: heading and cover on top, "In this post" beside the article, "Read next" below. On phones they stack and the contents list starts closed.
 - Posts without a contents list cap their text at 47rem. Code and images may use the full card.
-- Projects use the same cards: one big one on top, then three per row. Their text lives in `src/data/projects.ts`.
+- Projects use the same cards: one big one on top, then the rest from A to Z, three per row. Their text lives in `src/data/projects.ts`.
 - Testimonials are a two-column masonry.
-- On phones the header stays on one row (just “Sameer”, and Resume is left to the Contact page), and the About photo is a small circle beside the heading.
+- On phones the header stays on one row (a small cartoon face stands in for the name), and the About photo is a small circle beside the heading.
 - Nothing scrolls sideways on a phone except code inside its own box.
 
 ## Covers
