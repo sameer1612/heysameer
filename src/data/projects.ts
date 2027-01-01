@@ -51,9 +51,9 @@ export const projects: Project[] = [
   },
   {
     name: 'Cloudy',
-    tagline: 'Feedback, at a glance',
+    tagline: 'Any text, at a glance',
     description:
-      'Workshop feedback arrives as a pile of sentences nobody reads twice. Paste it in and Cloudy draws a word cloud of what people kept saying, ready to copy into your slides.',
+      'A word cloud generator for any text you throw at it: reviews, notes, speeches, song lyrics. Paste it in, play with the fonts, colours and shape, then copy the picture. The words that come up most get the biggest seats.',
     image: cloudy,
     imageAlt: 'The Cloudy app showing a word cloud beside its controls',
     stack: ['React', 'Canvas', 'Vite'],
