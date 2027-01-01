@@ -25,17 +25,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'sam-launcher',
-    tagline: 'Every app, one shortcut away',
-    description:
-      'A tiny Mac app that gives each of my apps its own global hotkey, so I never hunt through the Dock. Press once to jump to an app, press again to hide it, or pull up a cheat sheet when memory fails. It’s all one JSON file, and it reloads when you save.',
-    image: samLauncher,
-    imageAlt: 'Cartoon of a keyboard launching apps into the sky like small rockets',
-    stack: ['Swift', 'AppKit', 'SwiftUI'],
-    links: [{ label: 'Code', url: 'https://github.com/sameer1612/sam-launcher' }],
-    featured: true,
-  },
-  {
     name: '.dotfiles',
     tagline: 'My whole Mac, in one repo',
     description:
@@ -44,6 +33,7 @@ export const projects: Project[] = [
     imageAlt: 'A Mac desktop split into tiled terminal and editor windows',
     stack: ['Shell', 'Lua', 'Neovim'],
     links: [{ label: 'Code', url: 'https://github.com/sameer1612/.dotfiles' }],
+    featured: true,
   },
   {
     name: 'Tiers of Joy',
@@ -110,5 +100,15 @@ export const projects: Project[] = [
       { label: 'See the result', url: '/resume.pdf' },
       { label: 'Code', url: 'https://github.com/sameer1612/cv-maker' },
     ],
+  },
+  {
+    name: 'sam-launcher',
+    tagline: 'Every app, one shortcut away',
+    description:
+      'A tiny Mac app that gives each of my apps its own global hotkey, so I never hunt through the Dock. Press once to jump to an app, press again to hide it, or pull up a cheat sheet when memory fails. It’s all one JSON file, and it reloads when you save.',
+    image: samLauncher,
+    imageAlt: 'Cartoon of a keyboard launching apps into the sky like small rockets',
+    stack: ['Swift', 'AppKit', 'SwiftUI'],
+    links: [{ label: 'Code', url: 'https://github.com/sameer1612/sam-launcher' }],
   },
 ];
