@@ -71,7 +71,10 @@ export const projects: Project[] = [
     image: qrBuddy,
     imageAlt: 'The QR Buddy app showing a green and orange QR code beside its style options',
     stack: ['Svelte', 'JavaScript', 'Vite'],
-    links: [{ label: 'Code', url: 'https://github.com/sameer1612/qr-buddy' }],
+    links: [
+      { label: 'Try it', url: 'https://qr-buddy-seven.vercel.app' },
+      { label: 'Code', url: 'https://github.com/sameer1612/qr-buddy' },
+    ],
   },
   {
     name: 'Ruby DSLs',
