@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import cloudy from '../assets/projects/cloudy.webp';
 import cvMaker from '../assets/projects/cv-maker.webp';
 import dotfiles from '../assets/projects/dotfiles.webp';
+import qrBuddy from '../assets/projects/qr-buddy.webp';
 import rubyconf from '../assets/projects/rubyconf.webp';
 import samLauncher from '../assets/projects/sam-launcher.webp';
 import shades from '../assets/projects/256-shades-of-gray.webp';
@@ -61,6 +62,16 @@ export const projects: Project[] = [
       { label: 'Try it', url: 'https://cloudy-blue.vercel.app' },
       { label: 'Code', url: 'https://github.com/sameer1612/cloudy' },
     ],
+  },
+  {
+    name: 'QR Buddy',
+    tagline: 'QR codes, but good looking',
+    description:
+      'Makes QR codes for links, Wi-Fi, contact cards, events and more. Pick the colours, patterns and corners, drop in a logo, and it test-scans the result so you don’t print a very pretty dud. It all runs in your browser, so your Wi-Fi password stays with you.',
+    image: qrBuddy,
+    imageAlt: 'The QR Buddy app showing a green and orange QR code beside its style options',
+    stack: ['Svelte', 'JavaScript', 'Vite'],
+    links: [{ label: 'Code', url: 'https://github.com/sameer1612/qr-buddy' }],
   },
   {
     name: 'Ruby DSLs',
